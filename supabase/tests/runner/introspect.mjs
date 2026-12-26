@@ -1,0 +1,25 @@
+// Dumps the final schema (columns, constraints, indexes, triggers, policies, functions, grants) as JSON for documentation.
+import { PGlite } from '@electric-sql/pglite';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, '..', '..');
+const db = new PGlite();
+await db.exec(readFileSync(join(root, 'tests', 'support', 'mock_supabase.sql'), 'utf8'));
+for (const f of readdirSync(join(root, 'migrations')).filter((x) => x.endsWith('.sql')).sort()) await db.exec(readFileSync(join(root, 'migrations', f), 'utf8'));
+const q = async (s) => (await db.query(s)).rows;
+const out = {};
+out.columns = await q(`select table_name, ordinal_position pos, column_name, data_type, is_nullable, column_default from information_schema.columns where table_schema='public' and table_name in (select table_name from information_schema.tables where table_schema='public' and table_type='BASE TABLE') order by table_name, ordinal_position`);
+out.constraints = await q(`select c.conrelid::regclass::text tbl, c.conname, c.contype, pg_get_constraintdef(c.oid) def from pg_constraint c join pg_namespace n on n.oid=c.connamespace where n.nspname='public' order by 1,3,2`);
+out.indexes = await q(`select tablename, indexname, indexdef from pg_indexes where schemaname='public' order by 1,2`);
+out.triggers = await q(`select event_object_table tbl, trigger_name, action_timing, string_agg(event_manipulation, ' or ') ev from information_schema.triggers where trigger_schema='public' group by 1,2,3 order by 1,2`);
+out.policies = await q(`select tablename, policyname, cmd, roles::text, qual, with_check from pg_policies where schemaname='public' order by 1,2`);
+out.functions = await q(`select n.nspname sch, p.proname, pg_get_function_identity_arguments(p.oid) args, pg_get_function_result(p.oid) result, p.prosecdef secdef, has_function_privilege('anon',p.oid,'execute') anon_x, has_function_privilege('authenticated',p.oid,'execute') auth_x from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname in ('public','private') and p.prokind='f' order by 1,2`);
+out.views = await q(`select table_name from information_schema.views where table_schema='public' order by 1`);
+out.tablegrants = await q(`select table_name, grantee, string_agg(privilege_type, ',' order by privilege_type) privs from information_schema.role_table_grants where table_schema='public' and grantee in ('anon','authenticated','service_role') group by 1,2 order by 1,2`);
+out.colgrants = await q(`select table_name, grantee, string_agg(column_name, ',' order by column_name) cols, privilege_type from information_schema.column_privileges where table_schema='public' and grantee='authenticated' and privilege_type in ('UPDATE','INSERT') and table_name in (select table_name from information_schema.tables where table_schema='public' and table_type='BASE TABLE') group by 1,2,4 order by 1,4`);
+out.storagePolicies = await q(`select tablename, policyname, cmd from pg_policies where schemaname='storage' order by 2`);
+out.buckets = await q(`select id, public, file_size_limit, allowed_mime_types from storage.buckets order by 1`);
+writeFileSync(join(here, 'schema.generated.json'), JSON.stringify(out, null, 1));
+console.log(Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.length])));

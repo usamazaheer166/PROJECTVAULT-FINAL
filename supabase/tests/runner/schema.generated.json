@@ -1,0 +1,5470 @@
+{
+ "columns": [
+  {
+   "table_name": "academic_sessions",
+   "pos": 1,
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "academic_sessions",
+   "pos": 2,
+   "column_name": "session_name",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "academic_sessions",
+   "pos": 3,
+   "column_name": "start_date",
+   "data_type": "date",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "academic_sessions",
+   "pos": 4,
+   "column_name": "end_date",
+   "data_type": "date",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "academic_sessions",
+   "pos": 5,
+   "column_name": "status",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "'upcoming'::text"
+  },
+  {
+   "table_name": "academic_sessions",
+   "pos": 6,
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "academic_sessions",
+   "pos": 7,
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "audit_logs",
+   "pos": 1,
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "audit_logs",
+   "pos": 2,
+   "column_name": "actor_id",
+   "data_type": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "audit_logs",
+   "pos": 3,
+   "column_name": "action",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "audit_logs",
+   "pos": 4,
+   "column_name": "entity_type",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "audit_logs",
+   "pos": 5,
+   "column_name": "entity_id",
+   "data_type": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "audit_logs",
+   "pos": 6,
+   "column_name": "old_values",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "audit_logs",
+   "pos": 7,
+   "column_name": "new_values",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "audit_logs",
+   "pos": 8,
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "departments",
+   "pos": 1,
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "departments",
+   "pos": 2,
+   "column_name": "department_name",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "departments",
+   "pos": 3,
+   "column_name": "department_code",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "departments",
+   "pos": 4,
+   "column_name": "description",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "departments",
+   "pos": 5,
+   "column_name": "status",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "'active'::text"
+  },
+  {
+   "table_name": "departments",
+   "pos": 6,
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "departments",
+   "pos": 7,
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "documents",
+   "pos": 1,
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "documents",
+   "pos": 2,
+   "column_name": "project_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "documents",
+   "pos": 3,
+   "column_name": "submission_id",
+   "data_type": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "documents",
+   "pos": 4,
+   "column_name": "uploaded_by",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "documents",
+   "pos": 5,
+   "column_name": "file_name",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "documents",
+   "pos": 6,
+   "column_name": "file_path",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "documents",
+   "pos": 7,
+   "column_name": "bucket_name",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "documents",
+   "pos": 8,
+   "column_name": "file_type",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "documents",
+   "pos": 9,
+   "column_name": "mime_type",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "documents",
+   "pos": 10,
+   "column_name": "file_size",
+   "data_type": "bigint",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "documents",
+   "pos": 11,
+   "column_name": "document_category",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "'other'::text"
+  },
+  {
+   "table_name": "documents",
+   "pos": 12,
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "evaluations",
+   "pos": 1,
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "evaluations",
+   "pos": 2,
+   "column_name": "project_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "evaluations",
+   "pos": 3,
+   "column_name": "milestone_id",
+   "data_type": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "evaluations",
+   "pos": 4,
+   "column_name": "evaluator_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "evaluations",
+   "pos": 5,
+   "column_name": "evaluation_type",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "evaluations",
+   "pos": 6,
+   "column_name": "marks_obtained",
+   "data_type": "numeric",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "evaluations",
+   "pos": 7,
+   "column_name": "total_marks",
+   "data_type": "numeric",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "evaluations",
+   "pos": 8,
+   "column_name": "comments",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "evaluations",
+   "pos": 9,
+   "column_name": "evaluation_date",
+   "data_type": "date",
+   "is_nullable": "NO",
+   "column_default": "CURRENT_DATE"
+  },
+  {
+   "table_name": "evaluations",
+   "pos": 10,
+   "column_name": "revision_number",
+   "data_type": "integer",
+   "is_nullable": "NO",
+   "column_default": "1"
+  },
+  {
+   "table_name": "evaluations",
+   "pos": 11,
+   "column_name": "is_current",
+   "data_type": "boolean",
+   "is_nullable": "NO",
+   "column_default": "true"
+  },
+  {
+   "table_name": "evaluations",
+   "pos": 12,
+   "column_name": "supersedes_id",
+   "data_type": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "evaluations",
+   "pos": 13,
+   "column_name": "released_to_students",
+   "data_type": "boolean",
+   "is_nullable": "NO",
+   "column_default": "false"
+  },
+  {
+   "table_name": "evaluations",
+   "pos": 14,
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "evaluations",
+   "pos": 15,
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "evaluations",
+   "pos": 16,
+   "column_name": "criteria_scores",
+   "data_type": "jsonb",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "feedback",
+   "pos": 1,
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "feedback",
+   "pos": 2,
+   "column_name": "project_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "feedback",
+   "pos": 3,
+   "column_name": "milestone_id",
+   "data_type": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "feedback",
+   "pos": 4,
+   "column_name": "submission_id",
+   "data_type": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "feedback",
+   "pos": 5,
+   "column_name": "supervisor_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "feedback",
+   "pos": 6,
+   "column_name": "student_id",
+   "data_type": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "feedback",
+   "pos": 7,
+   "column_name": "feedback_text",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "feedback",
+   "pos": 8,
+   "column_name": "feedback_type",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "'general'::text"
+  },
+  {
+   "table_name": "feedback",
+   "pos": 9,
+   "column_name": "supersedes_id",
+   "data_type": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "feedback",
+   "pos": 10,
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "feedback",
+   "pos": 11,
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "milestones",
+   "pos": 1,
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "milestones",
+   "pos": 2,
+   "column_name": "project_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "milestones",
+   "pos": 3,
+   "column_name": "milestone_title",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "milestones",
+   "pos": 4,
+   "column_name": "description",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "milestones",
+   "pos": 5,
+   "column_name": "milestone_number",
+   "data_type": "integer",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "milestones",
+   "pos": 6,
+   "column_name": "start_date",
+   "data_type": "date",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "milestones",
+   "pos": 7,
+   "column_name": "due_date",
+   "data_type": "date",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "milestones",
+   "pos": 8,
+   "column_name": "completion_date",
+   "data_type": "date",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "milestones",
+   "pos": 9,
+   "column_name": "milestone_status",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "'pending'::text"
+  },
+  {
+   "table_name": "milestones",
+   "pos": 10,
+   "column_name": "completion_percentage",
+   "data_type": "numeric",
+   "is_nullable": "NO",
+   "column_default": "0"
+  },
+  {
+   "table_name": "milestones",
+   "pos": 11,
+   "column_name": "created_by",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "milestones",
+   "pos": 12,
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "milestones",
+   "pos": 13,
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "milestones",
+   "pos": 14,
+   "column_name": "weight_percentage",
+   "data_type": "numeric",
+   "is_nullable": "NO",
+   "column_default": "0"
+  },
+  {
+   "table_name": "notifications",
+   "pos": 1,
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "notifications",
+   "pos": 2,
+   "column_name": "recipient_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "notifications",
+   "pos": 3,
+   "column_name": "title",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "notifications",
+   "pos": 4,
+   "column_name": "message",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "notifications",
+   "pos": 5,
+   "column_name": "notification_type",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "'system'::text"
+  },
+  {
+   "table_name": "notifications",
+   "pos": 6,
+   "column_name": "related_project_id",
+   "data_type": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "notifications",
+   "pos": 7,
+   "column_name": "related_submission_id",
+   "data_type": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "notifications",
+   "pos": 8,
+   "column_name": "related_milestone_id",
+   "data_type": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "notifications",
+   "pos": 9,
+   "column_name": "is_read",
+   "data_type": "boolean",
+   "is_nullable": "NO",
+   "column_default": "false"
+  },
+  {
+   "table_name": "notifications",
+   "pos": 10,
+   "column_name": "read_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "notifications",
+   "pos": 11,
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "profiles",
+   "pos": 1,
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "profiles",
+   "pos": 2,
+   "column_name": "full_name",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "profiles",
+   "pos": 3,
+   "column_name": "email",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "profiles",
+   "pos": 4,
+   "column_name": "role",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "'user'::text"
+  },
+  {
+   "table_name": "profiles",
+   "pos": 5,
+   "column_name": "department_id",
+   "data_type": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "profiles",
+   "pos": 6,
+   "column_name": "registration_number",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "profiles",
+   "pos": 7,
+   "column_name": "phone",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "profiles",
+   "pos": 8,
+   "column_name": "avatar_url",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "profiles",
+   "pos": 9,
+   "column_name": "account_status",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "'active'::text"
+  },
+  {
+   "table_name": "profiles",
+   "pos": 10,
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "profiles",
+   "pos": 11,
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "profiles",
+   "pos": 12,
+   "column_name": "designation",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "profiles",
+   "pos": 13,
+   "column_name": "expertise",
+   "data_type": "ARRAY",
+   "is_nullable": "NO",
+   "column_default": "'{}'::text[]"
+  },
+  {
+   "table_name": "profiles",
+   "pos": 14,
+   "column_name": "supervision_capacity",
+   "data_type": "integer",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "projects",
+   "pos": 1,
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "projects",
+   "pos": 2,
+   "column_name": "project_title",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "projects",
+   "pos": 3,
+   "column_name": "project_code",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "((('PV-'::text || to_char(now(), 'YYYY'::text)) || '-'::text) || lpad((nextval('project_code_seq'::regclass))::text, 4, '0'::text))"
+  },
+  {
+   "table_name": "projects",
+   "pos": 4,
+   "column_name": "abstract",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "projects",
+   "pos": 5,
+   "column_name": "description",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "projects",
+   "pos": 6,
+   "column_name": "category",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "projects",
+   "pos": 7,
+   "column_name": "department_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "projects",
+   "pos": 8,
+   "column_name": "academic_session_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "projects",
+   "pos": 9,
+   "column_name": "team_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "projects",
+   "pos": 10,
+   "column_name": "created_by",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "projects",
+   "pos": 11,
+   "column_name": "assigned_supervisor_id",
+   "data_type": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "projects",
+   "pos": 12,
+   "column_name": "project_status",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "'draft'::text"
+  },
+  {
+   "table_name": "projects",
+   "pos": 13,
+   "column_name": "proposal_status",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "'draft'::text"
+  },
+  {
+   "table_name": "projects",
+   "pos": 14,
+   "column_name": "proposal_revision",
+   "data_type": "integer",
+   "is_nullable": "NO",
+   "column_default": "0"
+  },
+  {
+   "table_name": "projects",
+   "pos": 15,
+   "column_name": "priority",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "'medium'::text"
+  },
+  {
+   "table_name": "projects",
+   "pos": 16,
+   "column_name": "start_date",
+   "data_type": "date",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "projects",
+   "pos": 17,
+   "column_name": "expected_completion_date",
+   "data_type": "date",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "projects",
+   "pos": 18,
+   "column_name": "actual_completion_date",
+   "data_type": "date",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "projects",
+   "pos": 19,
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "projects",
+   "pos": 20,
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "proposal_reviews",
+   "pos": 1,
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "proposal_reviews",
+   "pos": 2,
+   "column_name": "project_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "proposal_reviews",
+   "pos": 3,
+   "column_name": "revision_number",
+   "data_type": "integer",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "proposal_reviews",
+   "pos": 4,
+   "column_name": "reviewer_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "proposal_reviews",
+   "pos": 5,
+   "column_name": "review_status",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "proposal_reviews",
+   "pos": 6,
+   "column_name": "comments",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "proposal_reviews",
+   "pos": 7,
+   "column_name": "reviewed_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "proposal_reviews",
+   "pos": 8,
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "proposal_revisions",
+   "pos": 1,
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "proposal_revisions",
+   "pos": 2,
+   "column_name": "project_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "proposal_revisions",
+   "pos": 3,
+   "column_name": "revision_number",
+   "data_type": "integer",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "proposal_revisions",
+   "pos": 4,
+   "column_name": "project_title",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "proposal_revisions",
+   "pos": 5,
+   "column_name": "abstract",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "proposal_revisions",
+   "pos": 6,
+   "column_name": "description",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "proposal_revisions",
+   "pos": 7,
+   "column_name": "category",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "proposal_revisions",
+   "pos": 8,
+   "column_name": "submitted_by",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "proposal_revisions",
+   "pos": 9,
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "submissions",
+   "pos": 1,
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "submissions",
+   "pos": 2,
+   "column_name": "project_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "submissions",
+   "pos": 3,
+   "column_name": "milestone_id",
+   "data_type": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "submissions",
+   "pos": 4,
+   "column_name": "submitted_by",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "submissions",
+   "pos": 5,
+   "column_name": "submission_type",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "submissions",
+   "pos": 6,
+   "column_name": "title",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "submissions",
+   "pos": 7,
+   "column_name": "description",
+   "data_type": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "submissions",
+   "pos": 8,
+   "column_name": "submission_status",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "'submitted'::text"
+  },
+  {
+   "table_name": "submissions",
+   "pos": 9,
+   "column_name": "revision_number",
+   "data_type": "integer",
+   "is_nullable": "NO",
+   "column_default": "1"
+  },
+  {
+   "table_name": "submissions",
+   "pos": 10,
+   "column_name": "submitted_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "submissions",
+   "pos": 11,
+   "column_name": "reviewed_by",
+   "data_type": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "submissions",
+   "pos": 12,
+   "column_name": "reviewed_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "submissions",
+   "pos": 13,
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "submissions",
+   "pos": 14,
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "supervisor_assignments",
+   "pos": 1,
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "supervisor_assignments",
+   "pos": 2,
+   "column_name": "project_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "supervisor_assignments",
+   "pos": 3,
+   "column_name": "supervisor_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "supervisor_assignments",
+   "pos": 4,
+   "column_name": "assigned_by",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "supervisor_assignments",
+   "pos": 5,
+   "column_name": "assignment_status",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "'active'::text"
+  },
+  {
+   "table_name": "supervisor_assignments",
+   "pos": 6,
+   "column_name": "assigned_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "supervisor_assignments",
+   "pos": 7,
+   "column_name": "ended_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "supervisor_assignments",
+   "pos": 8,
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "team_members",
+   "pos": 1,
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "team_members",
+   "pos": 2,
+   "column_name": "team_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "team_members",
+   "pos": 3,
+   "column_name": "student_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "team_members",
+   "pos": 4,
+   "column_name": "academic_session_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "team_members",
+   "pos": 5,
+   "column_name": "member_role",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "'member'::text"
+  },
+  {
+   "table_name": "team_members",
+   "pos": 6,
+   "column_name": "status",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "'active'::text"
+  },
+  {
+   "table_name": "team_members",
+   "pos": 7,
+   "column_name": "joined_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "team_members",
+   "pos": 8,
+   "column_name": "left_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "teams",
+   "pos": 1,
+   "column_name": "id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "teams",
+   "pos": 2,
+   "column_name": "team_name",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "teams",
+   "pos": 3,
+   "column_name": "team_code",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "('TM-'::text || lpad((nextval('team_code_seq'::regclass))::text, 5, '0'::text))"
+  },
+  {
+   "table_name": "teams",
+   "pos": 4,
+   "column_name": "department_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "teams",
+   "pos": 5,
+   "column_name": "academic_session_id",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "teams",
+   "pos": 6,
+   "column_name": "created_by",
+   "data_type": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "teams",
+   "pos": 7,
+   "column_name": "status",
+   "data_type": "text",
+   "is_nullable": "NO",
+   "column_default": "'forming'::text"
+  },
+  {
+   "table_name": "teams",
+   "pos": 8,
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "teams",
+   "pos": 9,
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  }
+ ],
+ "constraints": [
+  {
+   "tbl": "academic_sessions",
+   "conname": "academic_sessions_dates_check",
+   "contype": "c",
+   "def": "CHECK ((end_date > start_date))"
+  },
+  {
+   "tbl": "academic_sessions",
+   "conname": "academic_sessions_name_check",
+   "contype": "c",
+   "def": "CHECK (((length(btrim(session_name)) >= 2) AND (length(btrim(session_name)) <= 100)))"
+  },
+  {
+   "tbl": "academic_sessions",
+   "conname": "academic_sessions_status_check",
+   "contype": "c",
+   "def": "CHECK ((status = ANY (ARRAY['upcoming'::text, 'current'::text, 'completed'::text, 'archived'::text])))"
+  },
+  {
+   "tbl": "academic_sessions",
+   "conname": "academic_sessions_created_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_at"
+  },
+  {
+   "tbl": "academic_sessions",
+   "conname": "academic_sessions_end_date_not_null",
+   "contype": "n",
+   "def": "NOT NULL end_date"
+  },
+  {
+   "tbl": "academic_sessions",
+   "conname": "academic_sessions_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL id"
+  },
+  {
+   "tbl": "academic_sessions",
+   "conname": "academic_sessions_session_name_not_null",
+   "contype": "n",
+   "def": "NOT NULL session_name"
+  },
+  {
+   "tbl": "academic_sessions",
+   "conname": "academic_sessions_start_date_not_null",
+   "contype": "n",
+   "def": "NOT NULL start_date"
+  },
+  {
+   "tbl": "academic_sessions",
+   "conname": "academic_sessions_status_not_null",
+   "contype": "n",
+   "def": "NOT NULL status"
+  },
+  {
+   "tbl": "academic_sessions",
+   "conname": "academic_sessions_updated_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL updated_at"
+  },
+  {
+   "tbl": "academic_sessions",
+   "conname": "academic_sessions_pkey",
+   "contype": "p",
+   "def": "PRIMARY KEY (id)"
+  },
+  {
+   "tbl": "academic_sessions",
+   "conname": "academic_sessions_name_key",
+   "contype": "u",
+   "def": "UNIQUE (session_name)"
+  },
+  {
+   "tbl": "audit_logs",
+   "conname": "audit_logs_action_check",
+   "contype": "c",
+   "def": "CHECK (((length(action) >= 1) AND (length(action) <= 100)))"
+  },
+  {
+   "tbl": "audit_logs",
+   "conname": "audit_logs_entity_type_check",
+   "contype": "c",
+   "def": "CHECK (((length(entity_type) >= 1) AND (length(entity_type) <= 100)))"
+  },
+  {
+   "tbl": "audit_logs",
+   "conname": "audit_logs_actor_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (actor_id) REFERENCES profiles(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "audit_logs",
+   "conname": "audit_logs_action_not_null",
+   "contype": "n",
+   "def": "NOT NULL action"
+  },
+  {
+   "tbl": "audit_logs",
+   "conname": "audit_logs_created_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_at"
+  },
+  {
+   "tbl": "audit_logs",
+   "conname": "audit_logs_entity_type_not_null",
+   "contype": "n",
+   "def": "NOT NULL entity_type"
+  },
+  {
+   "tbl": "audit_logs",
+   "conname": "audit_logs_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL id"
+  },
+  {
+   "tbl": "audit_logs",
+   "conname": "audit_logs_pkey",
+   "contype": "p",
+   "def": "PRIMARY KEY (id)"
+  },
+  {
+   "tbl": "departments",
+   "conname": "departments_code_format",
+   "contype": "c",
+   "def": "CHECK ((department_code ~ '^[A-Z0-9]{2,10}$'::text))"
+  },
+  {
+   "tbl": "departments",
+   "conname": "departments_name_not_blank",
+   "contype": "c",
+   "def": "CHECK (((length(btrim(department_name)) >= 2) AND (length(btrim(department_name)) <= 200)))"
+  },
+  {
+   "tbl": "departments",
+   "conname": "departments_status_check",
+   "contype": "c",
+   "def": "CHECK ((status = ANY (ARRAY['active'::text, 'inactive'::text])))"
+  },
+  {
+   "tbl": "departments",
+   "conname": "departments_created_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_at"
+  },
+  {
+   "tbl": "departments",
+   "conname": "departments_department_code_not_null",
+   "contype": "n",
+   "def": "NOT NULL department_code"
+  },
+  {
+   "tbl": "departments",
+   "conname": "departments_department_name_not_null",
+   "contype": "n",
+   "def": "NOT NULL department_name"
+  },
+  {
+   "tbl": "departments",
+   "conname": "departments_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL id"
+  },
+  {
+   "tbl": "departments",
+   "conname": "departments_status_not_null",
+   "contype": "n",
+   "def": "NOT NULL status"
+  },
+  {
+   "tbl": "departments",
+   "conname": "departments_updated_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL updated_at"
+  },
+  {
+   "tbl": "departments",
+   "conname": "departments_pkey",
+   "contype": "p",
+   "def": "PRIMARY KEY (id)"
+  },
+  {
+   "tbl": "departments",
+   "conname": "departments_code_key",
+   "contype": "u",
+   "def": "UNIQUE (department_code)"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_bucket_check",
+   "contype": "c",
+   "def": "CHECK ((bucket_name = ANY (ARRAY['project-documents'::text, 'project-submissions'::text])))"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_bucket_matches_submission",
+   "contype": "c",
+   "def": "CHECK (((bucket_name = 'project-submissions'::text) = (submission_id IS NOT NULL)))"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_category_check",
+   "contype": "c",
+   "def": "CHECK ((document_category = ANY (ARRAY['proposal'::text, 'milestone_report'::text, 'final_report'::text, 'source_code'::text, 'presentation'::text, 'supporting'::text, 'other'::text])))"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_extension_matches",
+   "contype": "c",
+   "def": "CHECK ((\"right\"(lower(file_name), (length(file_type) + 1)) = ('.'::text || file_type)))"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_file_name_check",
+   "contype": "c",
+   "def": "CHECK ((((length(file_name) >= 1) AND (length(file_name) <= 255)) AND (POSITION(('/'::text) IN (file_name)) = 0)))"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_file_type_check",
+   "contype": "c",
+   "def": "CHECK ((file_type ~ '^[a-z0-9]{1,10}$'::text))"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_mime_check",
+   "contype": "c",
+   "def": "CHECK ((mime_type = ANY (ARRAY['application/pdf'::text, 'application/msword'::text, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'::text, 'application/vnd.ms-powerpoint'::text, 'application/vnd.openxmlformats-officedocument.presentationml.presentation'::text, 'application/vnd.ms-excel'::text, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'::text, 'text/plain'::text, 'image/png'::text, 'image/jpeg'::text, 'application/zip'::text, 'application/x-zip-compressed'::text, 'video/mp4'::text])))"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_path_convention",
+   "contype": "c",
+   "def": "CHECK (((array_length(string_to_array(file_path, '/'::text), 1) = 3) AND ((string_to_array(file_path, '/'::text))[1] = (project_id)::text) AND ((string_to_array(file_path, '/'::text))[2] = COALESCE((submission_id)::text, 'general'::text)) AND ((string_to_array(file_path, '/'::text))[3] = file_name)))"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_size_check",
+   "contype": "c",
+   "def": "CHECK (((file_size > 0) AND (file_size <= 104857600)))"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_video_only_in_submissions",
+   "contype": "c",
+   "def": "CHECK (((mime_type <> 'video/mp4'::text) OR (bucket_name = 'project-submissions'::text)))"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_project_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_submission_project_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (submission_id, project_id) REFERENCES submissions(id, project_id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_uploaded_by_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (uploaded_by) REFERENCES profiles(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_bucket_name_not_null",
+   "contype": "n",
+   "def": "NOT NULL bucket_name"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_created_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_at"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_document_category_not_null",
+   "contype": "n",
+   "def": "NOT NULL document_category"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_file_name_not_null",
+   "contype": "n",
+   "def": "NOT NULL file_name"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_file_path_not_null",
+   "contype": "n",
+   "def": "NOT NULL file_path"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_file_size_not_null",
+   "contype": "n",
+   "def": "NOT NULL file_size"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_file_type_not_null",
+   "contype": "n",
+   "def": "NOT NULL file_type"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL id"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_mime_type_not_null",
+   "contype": "n",
+   "def": "NOT NULL mime_type"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_project_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL project_id"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_uploaded_by_not_null",
+   "contype": "n",
+   "def": "NOT NULL uploaded_by"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_pkey",
+   "contype": "p",
+   "def": "PRIMARY KEY (id)"
+  },
+  {
+   "tbl": "documents",
+   "conname": "documents_bucket_path_key",
+   "contype": "u",
+   "def": "UNIQUE (bucket_name, file_path)"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_comments_check",
+   "contype": "c",
+   "def": "CHECK (((comments IS NULL) OR (length(comments) <= 10000)))"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_criteria_scores_check",
+   "contype": "c",
+   "def": "CHECK (private.criteria_scores_valid(criteria_scores, marks_obtained))"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_marks_nonneg",
+   "contype": "c",
+   "def": "CHECK ((marks_obtained >= (0)::numeric))"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_marks_within_total",
+   "contype": "c",
+   "def": "CHECK ((marks_obtained <= total_marks))"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_milestone_required",
+   "contype": "c",
+   "def": "CHECK (((evaluation_type = 'milestone'::text) = (milestone_id IS NOT NULL)))"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_revision_check",
+   "contype": "c",
+   "def": "CHECK ((revision_number >= 1))"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_total_positive",
+   "contype": "c",
+   "def": "CHECK ((total_marks > (0)::numeric))"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_type_check",
+   "contype": "c",
+   "def": "CHECK ((evaluation_type = ANY (ARRAY['milestone'::text, 'final'::text])))"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_evaluator_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (evaluator_id) REFERENCES profiles(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_milestone_project_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (milestone_id, project_id) REFERENCES milestones(id, project_id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_project_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_supersedes_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (supersedes_id) REFERENCES evaluations(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_created_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_at"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_evaluation_date_not_null",
+   "contype": "n",
+   "def": "NOT NULL evaluation_date"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_evaluation_type_not_null",
+   "contype": "n",
+   "def": "NOT NULL evaluation_type"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_evaluator_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL evaluator_id"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL id"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_is_current_not_null",
+   "contype": "n",
+   "def": "NOT NULL is_current"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_marks_obtained_not_null",
+   "contype": "n",
+   "def": "NOT NULL marks_obtained"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_project_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL project_id"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_released_to_students_not_null",
+   "contype": "n",
+   "def": "NOT NULL released_to_students"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_revision_number_not_null",
+   "contype": "n",
+   "def": "NOT NULL revision_number"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_total_marks_not_null",
+   "contype": "n",
+   "def": "NOT NULL total_marks"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_updated_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL updated_at"
+  },
+  {
+   "tbl": "evaluations",
+   "conname": "evaluations_pkey",
+   "contype": "p",
+   "def": "PRIMARY KEY (id)"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_milestone_required",
+   "contype": "c",
+   "def": "CHECK (((feedback_type <> 'milestone'::text) OR (milestone_id IS NOT NULL)))"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_not_self_superseding",
+   "contype": "c",
+   "def": "CHECK ((supersedes_id IS DISTINCT FROM id))"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_submission_required",
+   "contype": "c",
+   "def": "CHECK (((feedback_type <> 'submission'::text) OR (submission_id IS NOT NULL)))"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_text_check",
+   "contype": "c",
+   "def": "CHECK (((length(btrim(feedback_text)) >= 1) AND (length(btrim(feedback_text)) <= 10000)))"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_type_check",
+   "contype": "c",
+   "def": "CHECK ((feedback_type = ANY (ARRAY['general'::text, 'milestone'::text, 'submission'::text, 'revision_request'::text, 'approval'::text, 'final'::text])))"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_milestone_project_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (milestone_id, project_id) REFERENCES milestones(id, project_id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_project_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_student_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (student_id) REFERENCES profiles(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_submission_project_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (submission_id, project_id) REFERENCES submissions(id, project_id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_supersedes_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (supersedes_id) REFERENCES feedback(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_supervisor_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (supervisor_id) REFERENCES profiles(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_created_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_at"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_feedback_text_not_null",
+   "contype": "n",
+   "def": "NOT NULL feedback_text"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_feedback_type_not_null",
+   "contype": "n",
+   "def": "NOT NULL feedback_type"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL id"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_project_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL project_id"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_supervisor_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL supervisor_id"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_updated_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL updated_at"
+  },
+  {
+   "tbl": "feedback",
+   "conname": "feedback_pkey",
+   "contype": "p",
+   "def": "PRIMARY KEY (id)"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_completed_is_100",
+   "contype": "c",
+   "def": "CHECK (((milestone_status <> 'completed'::text) OR (completion_percentage = (100)::numeric)))"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_completion_date_check",
+   "contype": "c",
+   "def": "CHECK (((completion_date IS NULL) OR (start_date IS NULL) OR (completion_date >= start_date)))"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_dates_check",
+   "contype": "c",
+   "def": "CHECK (((start_date IS NULL) OR (due_date >= start_date)))"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_description_check",
+   "contype": "c",
+   "def": "CHECK (((description IS NULL) OR (length(description) <= 10000)))"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_number_check",
+   "contype": "c",
+   "def": "CHECK ((milestone_number > 0))"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_percentage_check",
+   "contype": "c",
+   "def": "CHECK (((completion_percentage >= (0)::numeric) AND (completion_percentage <= (100)::numeric)))"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_status_check",
+   "contype": "c",
+   "def": "CHECK ((milestone_status = ANY (ARRAY['pending'::text, 'in_progress'::text, 'submitted'::text, 'under_review'::text, 'approved'::text, 'revision_requested'::text, 'overdue'::text, 'completed'::text])))"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_title_check",
+   "contype": "c",
+   "def": "CHECK (((length(btrim(milestone_title)) >= 2) AND (length(btrim(milestone_title)) <= 200)))"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_weight_range",
+   "contype": "c",
+   "def": "CHECK (((weight_percentage >= (0)::numeric) AND (weight_percentage <= (100)::numeric)))"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_created_by_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (created_by) REFERENCES profiles(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_project_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_completion_percentage_not_null",
+   "contype": "n",
+   "def": "NOT NULL completion_percentage"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_created_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_at"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_created_by_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_by"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_due_date_not_null",
+   "contype": "n",
+   "def": "NOT NULL due_date"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL id"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_milestone_number_not_null",
+   "contype": "n",
+   "def": "NOT NULL milestone_number"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_milestone_status_not_null",
+   "contype": "n",
+   "def": "NOT NULL milestone_status"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_milestone_title_not_null",
+   "contype": "n",
+   "def": "NOT NULL milestone_title"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_project_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL project_id"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_updated_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL updated_at"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_weight_percentage_not_null",
+   "contype": "n",
+   "def": "NOT NULL weight_percentage"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_pkey",
+   "contype": "p",
+   "def": "PRIMARY KEY (id)"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_id_project_key",
+   "contype": "u",
+   "def": "UNIQUE (id, project_id)"
+  },
+  {
+   "tbl": "milestones",
+   "conname": "milestones_project_number_key",
+   "contype": "u",
+   "def": "UNIQUE (project_id, milestone_number)"
+  },
+  {
+   "tbl": "notifications",
+   "conname": "notifications_message_check",
+   "contype": "c",
+   "def": "CHECK (((length(message) >= 1) AND (length(message) <= 2000)))"
+  },
+  {
+   "tbl": "notifications",
+   "conname": "notifications_read_consistency",
+   "contype": "c",
+   "def": "CHECK ((is_read = (read_at IS NOT NULL)))"
+  },
+  {
+   "tbl": "notifications",
+   "conname": "notifications_title_check",
+   "contype": "c",
+   "def": "CHECK (((length(btrim(title)) >= 1) AND (length(btrim(title)) <= 200)))"
+  },
+  {
+   "tbl": "notifications",
+   "conname": "notifications_type_check",
+   "contype": "c",
+   "def": "CHECK ((notification_type = ANY (ARRAY['project_update'::text, 'proposal_decision'::text, 'supervisor_feedback'::text, 'milestone_deadline'::text, 'submission_update'::text, 'evaluation'::text, 'assignment'::text, 'system'::text])))"
+  },
+  {
+   "tbl": "notifications",
+   "conname": "notifications_recipient_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (recipient_id) REFERENCES profiles(id) ON DELETE CASCADE"
+  },
+  {
+   "tbl": "notifications",
+   "conname": "notifications_related_milestone_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (related_milestone_id) REFERENCES milestones(id) ON DELETE SET NULL"
+  },
+  {
+   "tbl": "notifications",
+   "conname": "notifications_related_project_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (related_project_id) REFERENCES projects(id) ON DELETE SET NULL"
+  },
+  {
+   "tbl": "notifications",
+   "conname": "notifications_related_submission_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (related_submission_id) REFERENCES submissions(id) ON DELETE SET NULL"
+  },
+  {
+   "tbl": "notifications",
+   "conname": "notifications_created_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_at"
+  },
+  {
+   "tbl": "notifications",
+   "conname": "notifications_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL id"
+  },
+  {
+   "tbl": "notifications",
+   "conname": "notifications_is_read_not_null",
+   "contype": "n",
+   "def": "NOT NULL is_read"
+  },
+  {
+   "tbl": "notifications",
+   "conname": "notifications_message_not_null",
+   "contype": "n",
+   "def": "NOT NULL message"
+  },
+  {
+   "tbl": "notifications",
+   "conname": "notifications_notification_type_not_null",
+   "contype": "n",
+   "def": "NOT NULL notification_type"
+  },
+  {
+   "tbl": "notifications",
+   "conname": "notifications_recipient_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL recipient_id"
+  },
+  {
+   "tbl": "notifications",
+   "conname": "notifications_title_not_null",
+   "contype": "n",
+   "def": "NOT NULL title"
+  },
+  {
+   "tbl": "notifications",
+   "conname": "notifications_pkey",
+   "contype": "p",
+   "def": "PRIMARY KEY (id)"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_account_status_check",
+   "contype": "c",
+   "def": "CHECK ((account_status = ANY (ARRAY['active'::text, 'pending'::text, 'suspended'::text, 'deactivated'::text])))"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_avatar_url_length",
+   "contype": "c",
+   "def": "CHECK (((avatar_url IS NULL) OR (length(avatar_url) <= 2048)))"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_capacity_range",
+   "contype": "c",
+   "def": "CHECK (((supervision_capacity IS NULL) OR ((supervision_capacity >= 0) AND (supervision_capacity <= 50))))"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_designation_length",
+   "contype": "c",
+   "def": "CHECK (((designation IS NULL) OR ((length(btrim(designation)) >= 1) AND (length(btrim(designation)) <= 100))))"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_email_format_check",
+   "contype": "c",
+   "def": "CHECK (((POSITION(('@'::text) IN (email)) > 1) AND (length(email) <= 320)))"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_expertise_size",
+   "contype": "c",
+   "def": "CHECK ((COALESCE(array_length(expertise, 1), 0) <= 20))"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_full_name_length",
+   "contype": "c",
+   "def": "CHECK ((length(full_name) <= 200))"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_phone_length",
+   "contype": "c",
+   "def": "CHECK (((phone IS NULL) OR (length(phone) <= 32)))"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_registration_not_blank",
+   "contype": "c",
+   "def": "CHECK (((registration_number IS NULL) OR (length(btrim(registration_number)) > 0)))"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_role_check",
+   "contype": "c",
+   "def": "CHECK ((role = ANY (ARRAY['admin'::text, 'worker'::text, 'user'::text])))"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_department_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_account_status_not_null",
+   "contype": "n",
+   "def": "NOT NULL account_status"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_created_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_at"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_email_not_null",
+   "contype": "n",
+   "def": "NOT NULL email"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_expertise_not_null",
+   "contype": "n",
+   "def": "NOT NULL expertise"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_full_name_not_null",
+   "contype": "n",
+   "def": "NOT NULL full_name"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL id"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_role_not_null",
+   "contype": "n",
+   "def": "NOT NULL role"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_updated_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL updated_at"
+  },
+  {
+   "tbl": "profiles",
+   "conname": "profiles_pkey",
+   "contype": "p",
+   "def": "PRIMARY KEY (id)"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_abstract_check",
+   "contype": "c",
+   "def": "CHECK (((abstract IS NULL) OR (length(abstract) <= 5000)))"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_actual_dates_check",
+   "contype": "c",
+   "def": "CHECK (((actual_completion_date IS NULL) OR (start_date IS NULL) OR (actual_completion_date >= start_date)))"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_category_check",
+   "contype": "c",
+   "def": "CHECK (((category IS NULL) OR (length(category) <= 100)))"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_completion_consistency",
+   "contype": "c",
+   "def": "CHECK (((project_status = 'completed'::text) = (actual_completion_date IS NOT NULL)))"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_description_check",
+   "contype": "c",
+   "def": "CHECK (((description IS NULL) OR (length(description) <= 50000)))"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_expected_dates_check",
+   "contype": "c",
+   "def": "CHECK (((expected_completion_date IS NULL) OR (start_date IS NULL) OR (expected_completion_date >= start_date)))"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_priority_check",
+   "contype": "c",
+   "def": "CHECK ((priority = ANY (ARRAY['low'::text, 'medium'::text, 'high'::text])))"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_project_status_check",
+   "contype": "c",
+   "def": "CHECK ((project_status = ANY (ARRAY['draft'::text, 'pending_review'::text, 'approved'::text, 'rejected'::text, 'in_progress'::text, 'under_review'::text, 'completed'::text, 'cancelled'::text])))"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_proposal_status_check",
+   "contype": "c",
+   "def": "CHECK ((proposal_status = ANY (ARRAY['draft'::text, 'submitted'::text, 'under_review'::text, 'approved'::text, 'rejected'::text, 'revision_requested'::text])))"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_revision_check",
+   "contype": "c",
+   "def": "CHECK ((proposal_revision >= 0))"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_title_check",
+   "contype": "c",
+   "def": "CHECK (((length(btrim(project_title)) >= 5) AND (length(btrim(project_title)) <= 300)))"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_academic_session_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (academic_session_id) REFERENCES academic_sessions(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_assigned_supervisor_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (assigned_supervisor_id) REFERENCES profiles(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_created_by_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (created_by) REFERENCES profiles(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_department_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_team_dept_session_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (team_id, department_id, academic_session_id) REFERENCES teams(id, department_id, academic_session_id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_academic_session_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL academic_session_id"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_created_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_at"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_created_by_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_by"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_department_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL department_id"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL id"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_priority_not_null",
+   "contype": "n",
+   "def": "NOT NULL priority"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_project_code_not_null",
+   "contype": "n",
+   "def": "NOT NULL project_code"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_project_status_not_null",
+   "contype": "n",
+   "def": "NOT NULL project_status"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_project_title_not_null",
+   "contype": "n",
+   "def": "NOT NULL project_title"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_proposal_revision_not_null",
+   "contype": "n",
+   "def": "NOT NULL proposal_revision"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_proposal_status_not_null",
+   "contype": "n",
+   "def": "NOT NULL proposal_status"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_team_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL team_id"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_updated_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL updated_at"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_pkey",
+   "contype": "p",
+   "def": "PRIMARY KEY (id)"
+  },
+  {
+   "tbl": "projects",
+   "conname": "projects_project_code_key",
+   "contype": "u",
+   "def": "UNIQUE (project_code)"
+  },
+  {
+   "tbl": "proposal_reviews",
+   "conname": "proposal_reviews_comments_length",
+   "contype": "c",
+   "def": "CHECK (((comments IS NULL) OR (length(comments) <= 10000)))"
+  },
+  {
+   "tbl": "proposal_reviews",
+   "conname": "proposal_reviews_reason_required",
+   "contype": "c",
+   "def": "CHECK (((review_status = ANY (ARRAY['under_review'::text, 'approved'::text])) OR (length(btrim(COALESCE(comments, ''::text))) > 0)))"
+  },
+  {
+   "tbl": "proposal_reviews",
+   "conname": "proposal_reviews_status_check",
+   "contype": "c",
+   "def": "CHECK ((review_status = ANY (ARRAY['under_review'::text, 'approved'::text, 'rejected'::text, 'revision_requested'::text])))"
+  },
+  {
+   "tbl": "proposal_reviews",
+   "conname": "proposal_reviews_project_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "proposal_reviews",
+   "conname": "proposal_reviews_reviewer_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (reviewer_id) REFERENCES profiles(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "proposal_reviews",
+   "conname": "proposal_reviews_revision_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (project_id, revision_number) REFERENCES proposal_revisions(project_id, revision_number) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "proposal_reviews",
+   "conname": "proposal_reviews_created_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_at"
+  },
+  {
+   "tbl": "proposal_reviews",
+   "conname": "proposal_reviews_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL id"
+  },
+  {
+   "tbl": "proposal_reviews",
+   "conname": "proposal_reviews_project_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL project_id"
+  },
+  {
+   "tbl": "proposal_reviews",
+   "conname": "proposal_reviews_review_status_not_null",
+   "contype": "n",
+   "def": "NOT NULL review_status"
+  },
+  {
+   "tbl": "proposal_reviews",
+   "conname": "proposal_reviews_reviewed_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL reviewed_at"
+  },
+  {
+   "tbl": "proposal_reviews",
+   "conname": "proposal_reviews_reviewer_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL reviewer_id"
+  },
+  {
+   "tbl": "proposal_reviews",
+   "conname": "proposal_reviews_revision_number_not_null",
+   "contype": "n",
+   "def": "NOT NULL revision_number"
+  },
+  {
+   "tbl": "proposal_reviews",
+   "conname": "proposal_reviews_pkey",
+   "contype": "p",
+   "def": "PRIMARY KEY (id)"
+  },
+  {
+   "tbl": "proposal_revisions",
+   "conname": "proposal_revisions_number_check",
+   "contype": "c",
+   "def": "CHECK ((revision_number >= 1))"
+  },
+  {
+   "tbl": "proposal_revisions",
+   "conname": "proposal_revisions_project_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "proposal_revisions",
+   "conname": "proposal_revisions_submitted_by_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (submitted_by) REFERENCES profiles(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "proposal_revisions",
+   "conname": "proposal_revisions_created_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_at"
+  },
+  {
+   "tbl": "proposal_revisions",
+   "conname": "proposal_revisions_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL id"
+  },
+  {
+   "tbl": "proposal_revisions",
+   "conname": "proposal_revisions_project_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL project_id"
+  },
+  {
+   "tbl": "proposal_revisions",
+   "conname": "proposal_revisions_project_title_not_null",
+   "contype": "n",
+   "def": "NOT NULL project_title"
+  },
+  {
+   "tbl": "proposal_revisions",
+   "conname": "proposal_revisions_revision_number_not_null",
+   "contype": "n",
+   "def": "NOT NULL revision_number"
+  },
+  {
+   "tbl": "proposal_revisions",
+   "conname": "proposal_revisions_submitted_by_not_null",
+   "contype": "n",
+   "def": "NOT NULL submitted_by"
+  },
+  {
+   "tbl": "proposal_revisions",
+   "conname": "proposal_revisions_pkey",
+   "contype": "p",
+   "def": "PRIMARY KEY (id)"
+  },
+  {
+   "tbl": "proposal_revisions",
+   "conname": "proposal_revisions_project_revision_key",
+   "contype": "u",
+   "def": "UNIQUE (project_id, revision_number)"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_description_check",
+   "contype": "c",
+   "def": "CHECK (((description IS NULL) OR (length(description) <= 10000)))"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_milestone_required",
+   "contype": "c",
+   "def": "CHECK (((submission_type = 'milestone'::text) = (milestone_id IS NOT NULL)))"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_review_pair_check",
+   "contype": "c",
+   "def": "CHECK (((reviewed_by IS NULL) = (reviewed_at IS NULL)))"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_revision_check",
+   "contype": "c",
+   "def": "CHECK ((revision_number >= 1))"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_status_check",
+   "contype": "c",
+   "def": "CHECK ((submission_status = ANY (ARRAY['submitted'::text, 'under_review'::text, 'approved'::text, 'rejected'::text, 'revision_requested'::text])))"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_title_check",
+   "contype": "c",
+   "def": "CHECK (((length(btrim(title)) >= 2) AND (length(btrim(title)) <= 200)))"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_type_check",
+   "contype": "c",
+   "def": "CHECK ((submission_type = ANY (ARRAY['milestone'::text, 'final_project'::text, 'proposal'::text, 'other'::text])))"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_milestone_project_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (milestone_id, project_id) REFERENCES milestones(id, project_id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_project_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_reviewed_by_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (reviewed_by) REFERENCES profiles(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_submitted_by_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (submitted_by) REFERENCES profiles(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_created_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_at"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL id"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_project_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL project_id"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_revision_number_not_null",
+   "contype": "n",
+   "def": "NOT NULL revision_number"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_submission_status_not_null",
+   "contype": "n",
+   "def": "NOT NULL submission_status"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_submission_type_not_null",
+   "contype": "n",
+   "def": "NOT NULL submission_type"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_submitted_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL submitted_at"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_submitted_by_not_null",
+   "contype": "n",
+   "def": "NOT NULL submitted_by"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_title_not_null",
+   "contype": "n",
+   "def": "NOT NULL title"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_updated_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL updated_at"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_pkey",
+   "contype": "p",
+   "def": "PRIMARY KEY (id)"
+  },
+  {
+   "tbl": "submissions",
+   "conname": "submissions_id_project_key",
+   "contype": "u",
+   "def": "UNIQUE (id, project_id)"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "conname": "supervisor_assignments_dates_check",
+   "contype": "c",
+   "def": "CHECK (((ended_at IS NULL) OR (ended_at >= assigned_at)))"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "conname": "supervisor_assignments_ended_check",
+   "contype": "c",
+   "def": "CHECK (((assignment_status = 'active'::text) = (ended_at IS NULL)))"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "conname": "supervisor_assignments_status_check",
+   "contype": "c",
+   "def": "CHECK ((assignment_status = ANY (ARRAY['active'::text, 'completed'::text, 'reassigned'::text, 'revoked'::text])))"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "conname": "supervisor_assignments_assigned_by_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (assigned_by) REFERENCES profiles(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "conname": "supervisor_assignments_project_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "conname": "supervisor_assignments_supervisor_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (supervisor_id) REFERENCES profiles(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "conname": "supervisor_assignments_assigned_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL assigned_at"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "conname": "supervisor_assignments_assigned_by_not_null",
+   "contype": "n",
+   "def": "NOT NULL assigned_by"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "conname": "supervisor_assignments_assignment_status_not_null",
+   "contype": "n",
+   "def": "NOT NULL assignment_status"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "conname": "supervisor_assignments_created_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_at"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "conname": "supervisor_assignments_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL id"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "conname": "supervisor_assignments_project_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL project_id"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "conname": "supervisor_assignments_supervisor_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL supervisor_id"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "conname": "supervisor_assignments_pkey",
+   "contype": "p",
+   "def": "PRIMARY KEY (id)"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_leader_active",
+   "contype": "c",
+   "def": "CHECK (((member_role <> 'leader'::text) OR (status = 'active'::text)))"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_left_at_check",
+   "contype": "c",
+   "def": "CHECK (((status = 'active'::text) = (left_at IS NULL)))"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_role_check",
+   "contype": "c",
+   "def": "CHECK ((member_role = ANY (ARRAY['leader'::text, 'member'::text])))"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_status_check",
+   "contype": "c",
+   "def": "CHECK ((status = ANY (ARRAY['active'::text, 'left'::text, 'removed'::text])))"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_academic_session_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (academic_session_id) REFERENCES academic_sessions(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_student_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (student_id) REFERENCES profiles(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_team_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_team_session_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (team_id, academic_session_id) REFERENCES teams(id, academic_session_id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_academic_session_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL academic_session_id"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL id"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_joined_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL joined_at"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_member_role_not_null",
+   "contype": "n",
+   "def": "NOT NULL member_role"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_status_not_null",
+   "contype": "n",
+   "def": "NOT NULL status"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_student_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL student_id"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_team_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL team_id"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_pkey",
+   "contype": "p",
+   "def": "PRIMARY KEY (id)"
+  },
+  {
+   "tbl": "team_members",
+   "conname": "team_members_team_student_key",
+   "contype": "u",
+   "def": "UNIQUE (team_id, student_id)"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_name_check",
+   "contype": "c",
+   "def": "CHECK (((length(btrim(team_name)) >= 2) AND (length(btrim(team_name)) <= 120)))"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_status_check",
+   "contype": "c",
+   "def": "CHECK ((status = ANY (ARRAY['forming'::text, 'active'::text, 'locked'::text, 'disbanded'::text])))"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_team_code_format",
+   "contype": "c",
+   "def": "CHECK ((team_code ~ '^[A-Z0-9-]{3,24}$'::text))"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_academic_session_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (academic_session_id) REFERENCES academic_sessions(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_created_by_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (created_by) REFERENCES profiles(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_department_id_fkey",
+   "contype": "f",
+   "def": "FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE RESTRICT"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_academic_session_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL academic_session_id"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_created_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_at"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_created_by_not_null",
+   "contype": "n",
+   "def": "NOT NULL created_by"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_department_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL department_id"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_id_not_null",
+   "contype": "n",
+   "def": "NOT NULL id"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_status_not_null",
+   "contype": "n",
+   "def": "NOT NULL status"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_team_code_not_null",
+   "contype": "n",
+   "def": "NOT NULL team_code"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_team_name_not_null",
+   "contype": "n",
+   "def": "NOT NULL team_name"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_updated_at_not_null",
+   "contype": "n",
+   "def": "NOT NULL updated_at"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_pkey",
+   "contype": "p",
+   "def": "PRIMARY KEY (id)"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_id_dept_session_key",
+   "contype": "u",
+   "def": "UNIQUE (id, department_id, academic_session_id)"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_id_session_key",
+   "contype": "u",
+   "def": "UNIQUE (id, academic_session_id)"
+  },
+  {
+   "tbl": "teams",
+   "conname": "teams_team_code_key",
+   "contype": "u",
+   "def": "UNIQUE (team_code)"
+  }
+ ],
+ "indexes": [
+  {
+   "tablename": "academic_sessions",
+   "indexname": "academic_sessions_name_key",
+   "indexdef": "CREATE UNIQUE INDEX academic_sessions_name_key ON public.academic_sessions USING btree (session_name)"
+  },
+  {
+   "tablename": "academic_sessions",
+   "indexname": "academic_sessions_pkey",
+   "indexdef": "CREATE UNIQUE INDEX academic_sessions_pkey ON public.academic_sessions USING btree (id)"
+  },
+  {
+   "tablename": "academic_sessions",
+   "indexname": "academic_sessions_single_current_idx",
+   "indexdef": "CREATE UNIQUE INDEX academic_sessions_single_current_idx ON public.academic_sessions USING btree ((true)) WHERE (status = 'current'::text)"
+  },
+  {
+   "tablename": "audit_logs",
+   "indexname": "audit_logs_actor_idx",
+   "indexdef": "CREATE INDEX audit_logs_actor_idx ON public.audit_logs USING btree (actor_id, created_at DESC) WHERE (actor_id IS NOT NULL)"
+  },
+  {
+   "tablename": "audit_logs",
+   "indexname": "audit_logs_created_idx",
+   "indexdef": "CREATE INDEX audit_logs_created_idx ON public.audit_logs USING btree (created_at DESC)"
+  },
+  {
+   "tablename": "audit_logs",
+   "indexname": "audit_logs_entity_idx",
+   "indexdef": "CREATE INDEX audit_logs_entity_idx ON public.audit_logs USING btree (entity_type, entity_id, created_at DESC)"
+  },
+  {
+   "tablename": "audit_logs",
+   "indexname": "audit_logs_pkey",
+   "indexdef": "CREATE UNIQUE INDEX audit_logs_pkey ON public.audit_logs USING btree (id)"
+  },
+  {
+   "tablename": "departments",
+   "indexname": "departments_code_key",
+   "indexdef": "CREATE UNIQUE INDEX departments_code_key ON public.departments USING btree (department_code)"
+  },
+  {
+   "tablename": "departments",
+   "indexname": "departments_name_unique_idx",
+   "indexdef": "CREATE UNIQUE INDEX departments_name_unique_idx ON public.departments USING btree (lower(btrim(department_name)))"
+  },
+  {
+   "tablename": "departments",
+   "indexname": "departments_pkey",
+   "indexdef": "CREATE UNIQUE INDEX departments_pkey ON public.departments USING btree (id)"
+  },
+  {
+   "tablename": "documents",
+   "indexname": "documents_bucket_path_key",
+   "indexdef": "CREATE UNIQUE INDEX documents_bucket_path_key ON public.documents USING btree (bucket_name, file_path)"
+  },
+  {
+   "tablename": "documents",
+   "indexname": "documents_pkey",
+   "indexdef": "CREATE UNIQUE INDEX documents_pkey ON public.documents USING btree (id)"
+  },
+  {
+   "tablename": "documents",
+   "indexname": "documents_project_idx",
+   "indexdef": "CREATE INDEX documents_project_idx ON public.documents USING btree (project_id, created_at DESC)"
+  },
+  {
+   "tablename": "documents",
+   "indexname": "documents_submission_idx",
+   "indexdef": "CREATE INDEX documents_submission_idx ON public.documents USING btree (submission_id) WHERE (submission_id IS NOT NULL)"
+  },
+  {
+   "tablename": "documents",
+   "indexname": "documents_uploaded_by_idx",
+   "indexdef": "CREATE INDEX documents_uploaded_by_idx ON public.documents USING btree (uploaded_by)"
+  },
+  {
+   "tablename": "evaluations",
+   "indexname": "evaluations_evaluator_idx",
+   "indexdef": "CREATE INDEX evaluations_evaluator_idx ON public.evaluations USING btree (evaluator_id)"
+  },
+  {
+   "tablename": "evaluations",
+   "indexname": "evaluations_milestone_idx",
+   "indexdef": "CREATE INDEX evaluations_milestone_idx ON public.evaluations USING btree (milestone_id) WHERE (milestone_id IS NOT NULL)"
+  },
+  {
+   "tablename": "evaluations",
+   "indexname": "evaluations_one_current_idx",
+   "indexdef": "CREATE UNIQUE INDEX evaluations_one_current_idx ON public.evaluations USING btree (project_id, COALESCE(milestone_id, '00000000-0000-0000-0000-000000000000'::uuid), evaluation_type, evaluator_id) WHERE is_current"
+  },
+  {
+   "tablename": "evaluations",
+   "indexname": "evaluations_pkey",
+   "indexdef": "CREATE UNIQUE INDEX evaluations_pkey ON public.evaluations USING btree (id)"
+  },
+  {
+   "tablename": "evaluations",
+   "indexname": "evaluations_project_idx",
+   "indexdef": "CREATE INDEX evaluations_project_idx ON public.evaluations USING btree (project_id) WHERE is_current"
+  },
+  {
+   "tablename": "evaluations",
+   "indexname": "evaluations_revision_unique_idx",
+   "indexdef": "CREATE UNIQUE INDEX evaluations_revision_unique_idx ON public.evaluations USING btree (project_id, COALESCE(milestone_id, '00000000-0000-0000-0000-000000000000'::uuid), evaluation_type, evaluator_id, revision_number)"
+  },
+  {
+   "tablename": "feedback",
+   "indexname": "feedback_milestone_idx",
+   "indexdef": "CREATE INDEX feedback_milestone_idx ON public.feedback USING btree (milestone_id) WHERE (milestone_id IS NOT NULL)"
+  },
+  {
+   "tablename": "feedback",
+   "indexname": "feedback_pkey",
+   "indexdef": "CREATE UNIQUE INDEX feedback_pkey ON public.feedback USING btree (id)"
+  },
+  {
+   "tablename": "feedback",
+   "indexname": "feedback_project_idx",
+   "indexdef": "CREATE INDEX feedback_project_idx ON public.feedback USING btree (project_id, created_at DESC)"
+  },
+  {
+   "tablename": "feedback",
+   "indexname": "feedback_student_idx",
+   "indexdef": "CREATE INDEX feedback_student_idx ON public.feedback USING btree (student_id) WHERE (student_id IS NOT NULL)"
+  },
+  {
+   "tablename": "feedback",
+   "indexname": "feedback_submission_idx",
+   "indexdef": "CREATE INDEX feedback_submission_idx ON public.feedback USING btree (submission_id) WHERE (submission_id IS NOT NULL)"
+  },
+  {
+   "tablename": "feedback",
+   "indexname": "feedback_supervisor_idx",
+   "indexdef": "CREATE INDEX feedback_supervisor_idx ON public.feedback USING btree (supervisor_id)"
+  },
+  {
+   "tablename": "milestones",
+   "indexname": "milestones_created_by_idx",
+   "indexdef": "CREATE INDEX milestones_created_by_idx ON public.milestones USING btree (created_by)"
+  },
+  {
+   "tablename": "milestones",
+   "indexname": "milestones_id_project_key",
+   "indexdef": "CREATE UNIQUE INDEX milestones_id_project_key ON public.milestones USING btree (id, project_id)"
+  },
+  {
+   "tablename": "milestones",
+   "indexname": "milestones_open_due_date_idx",
+   "indexdef": "CREATE INDEX milestones_open_due_date_idx ON public.milestones USING btree (due_date) WHERE (milestone_status <> ALL (ARRAY['approved'::text, 'completed'::text]))"
+  },
+  {
+   "tablename": "milestones",
+   "indexname": "milestones_pkey",
+   "indexdef": "CREATE UNIQUE INDEX milestones_pkey ON public.milestones USING btree (id)"
+  },
+  {
+   "tablename": "milestones",
+   "indexname": "milestones_project_number_key",
+   "indexdef": "CREATE UNIQUE INDEX milestones_project_number_key ON public.milestones USING btree (project_id, milestone_number)"
+  },
+  {
+   "tablename": "notifications",
+   "indexname": "notifications_deadline_dedupe_idx",
+   "indexdef": "CREATE INDEX notifications_deadline_dedupe_idx ON public.notifications USING btree (related_milestone_id, recipient_id) WHERE (notification_type = 'milestone_deadline'::text)"
+  },
+  {
+   "tablename": "notifications",
+   "indexname": "notifications_pkey",
+   "indexdef": "CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)"
+  },
+  {
+   "tablename": "notifications",
+   "indexname": "notifications_project_idx",
+   "indexdef": "CREATE INDEX notifications_project_idx ON public.notifications USING btree (related_project_id) WHERE (related_project_id IS NOT NULL)"
+  },
+  {
+   "tablename": "notifications",
+   "indexname": "notifications_recipient_idx",
+   "indexdef": "CREATE INDEX notifications_recipient_idx ON public.notifications USING btree (recipient_id, is_read, created_at DESC)"
+  },
+  {
+   "tablename": "profiles",
+   "indexname": "profiles_department_idx",
+   "indexdef": "CREATE INDEX profiles_department_idx ON public.profiles USING btree (department_id) WHERE (department_id IS NOT NULL)"
+  },
+  {
+   "tablename": "profiles",
+   "indexname": "profiles_email_unique_idx",
+   "indexdef": "CREATE UNIQUE INDEX profiles_email_unique_idx ON public.profiles USING btree (lower(email))"
+  },
+  {
+   "tablename": "profiles",
+   "indexname": "profiles_pkey",
+   "indexdef": "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)"
+  },
+  {
+   "tablename": "profiles",
+   "indexname": "profiles_registration_number_unique_idx",
+   "indexdef": "CREATE UNIQUE INDEX profiles_registration_number_unique_idx ON public.profiles USING btree (registration_number) WHERE (registration_number IS NOT NULL)"
+  },
+  {
+   "tablename": "profiles",
+   "indexname": "profiles_role_idx",
+   "indexdef": "CREATE INDEX profiles_role_idx ON public.profiles USING btree (role)"
+  },
+  {
+   "tablename": "projects",
+   "indexname": "projects_created_by_idx",
+   "indexdef": "CREATE INDEX projects_created_by_idx ON public.projects USING btree (created_by)"
+  },
+  {
+   "tablename": "projects",
+   "indexname": "projects_department_idx",
+   "indexdef": "CREATE INDEX projects_department_idx ON public.projects USING btree (department_id)"
+  },
+  {
+   "tablename": "projects",
+   "indexname": "projects_one_live_project_per_team_idx",
+   "indexdef": "CREATE UNIQUE INDEX projects_one_live_project_per_team_idx ON public.projects USING btree (team_id) WHERE (project_status <> ALL (ARRAY['rejected'::text, 'cancelled'::text]))"
+  },
+  {
+   "tablename": "projects",
+   "indexname": "projects_pkey",
+   "indexdef": "CREATE UNIQUE INDEX projects_pkey ON public.projects USING btree (id)"
+  },
+  {
+   "tablename": "projects",
+   "indexname": "projects_project_code_key",
+   "indexdef": "CREATE UNIQUE INDEX projects_project_code_key ON public.projects USING btree (project_code)"
+  },
+  {
+   "tablename": "projects",
+   "indexname": "projects_proposal_status_idx",
+   "indexdef": "CREATE INDEX projects_proposal_status_idx ON public.projects USING btree (proposal_status) WHERE (proposal_status = ANY (ARRAY['submitted'::text, 'under_review'::text]))"
+  },
+  {
+   "tablename": "projects",
+   "indexname": "projects_session_status_idx",
+   "indexdef": "CREATE INDEX projects_session_status_idx ON public.projects USING btree (academic_session_id, project_status)"
+  },
+  {
+   "tablename": "projects",
+   "indexname": "projects_status_idx",
+   "indexdef": "CREATE INDEX projects_status_idx ON public.projects USING btree (project_status)"
+  },
+  {
+   "tablename": "projects",
+   "indexname": "projects_supervisor_idx",
+   "indexdef": "CREATE INDEX projects_supervisor_idx ON public.projects USING btree (assigned_supervisor_id) WHERE (assigned_supervisor_id IS NOT NULL)"
+  },
+  {
+   "tablename": "projects",
+   "indexname": "projects_team_idx",
+   "indexdef": "CREATE INDEX projects_team_idx ON public.projects USING btree (team_id)"
+  },
+  {
+   "tablename": "proposal_reviews",
+   "indexname": "proposal_reviews_pkey",
+   "indexdef": "CREATE UNIQUE INDEX proposal_reviews_pkey ON public.proposal_reviews USING btree (id)"
+  },
+  {
+   "tablename": "proposal_reviews",
+   "indexname": "proposal_reviews_project_idx",
+   "indexdef": "CREATE INDEX proposal_reviews_project_idx ON public.proposal_reviews USING btree (project_id, created_at DESC)"
+  },
+  {
+   "tablename": "proposal_reviews",
+   "indexname": "proposal_reviews_reviewer_idx",
+   "indexdef": "CREATE INDEX proposal_reviews_reviewer_idx ON public.proposal_reviews USING btree (reviewer_id)"
+  },
+  {
+   "tablename": "proposal_revisions",
+   "indexname": "proposal_revisions_pkey",
+   "indexdef": "CREATE UNIQUE INDEX proposal_revisions_pkey ON public.proposal_revisions USING btree (id)"
+  },
+  {
+   "tablename": "proposal_revisions",
+   "indexname": "proposal_revisions_project_revision_key",
+   "indexdef": "CREATE UNIQUE INDEX proposal_revisions_project_revision_key ON public.proposal_revisions USING btree (project_id, revision_number)"
+  },
+  {
+   "tablename": "proposal_revisions",
+   "indexname": "proposal_revisions_submitted_by_idx",
+   "indexdef": "CREATE INDEX proposal_revisions_submitted_by_idx ON public.proposal_revisions USING btree (submitted_by)"
+  },
+  {
+   "tablename": "submissions",
+   "indexname": "submissions_id_project_key",
+   "indexdef": "CREATE UNIQUE INDEX submissions_id_project_key ON public.submissions USING btree (id, project_id)"
+  },
+  {
+   "tablename": "submissions",
+   "indexname": "submissions_milestone_idx",
+   "indexdef": "CREATE INDEX submissions_milestone_idx ON public.submissions USING btree (milestone_id) WHERE (milestone_id IS NOT NULL)"
+  },
+  {
+   "tablename": "submissions",
+   "indexname": "submissions_pkey",
+   "indexdef": "CREATE UNIQUE INDEX submissions_pkey ON public.submissions USING btree (id)"
+  },
+  {
+   "tablename": "submissions",
+   "indexname": "submissions_project_idx",
+   "indexdef": "CREATE INDEX submissions_project_idx ON public.submissions USING btree (project_id, submitted_at DESC)"
+  },
+  {
+   "tablename": "submissions",
+   "indexname": "submissions_review_queue_idx",
+   "indexdef": "CREATE INDEX submissions_review_queue_idx ON public.submissions USING btree (project_id) WHERE (submission_status = ANY (ARRAY['submitted'::text, 'under_review'::text]))"
+  },
+  {
+   "tablename": "submissions",
+   "indexname": "submissions_reviewed_by_idx",
+   "indexdef": "CREATE INDEX submissions_reviewed_by_idx ON public.submissions USING btree (reviewed_by) WHERE (reviewed_by IS NOT NULL)"
+  },
+  {
+   "tablename": "submissions",
+   "indexname": "submissions_revision_unique_idx",
+   "indexdef": "CREATE UNIQUE INDEX submissions_revision_unique_idx ON public.submissions USING btree (project_id, COALESCE(milestone_id, '00000000-0000-0000-0000-000000000000'::uuid), submission_type, revision_number)"
+  },
+  {
+   "tablename": "submissions",
+   "indexname": "submissions_submitted_by_idx",
+   "indexdef": "CREATE INDEX submissions_submitted_by_idx ON public.submissions USING btree (submitted_by)"
+  },
+  {
+   "tablename": "supervisor_assignments",
+   "indexname": "supervisor_assignments_assigned_by_idx",
+   "indexdef": "CREATE INDEX supervisor_assignments_assigned_by_idx ON public.supervisor_assignments USING btree (assigned_by)"
+  },
+  {
+   "tablename": "supervisor_assignments",
+   "indexname": "supervisor_assignments_one_active_per_project_idx",
+   "indexdef": "CREATE UNIQUE INDEX supervisor_assignments_one_active_per_project_idx ON public.supervisor_assignments USING btree (project_id) WHERE (assignment_status = 'active'::text)"
+  },
+  {
+   "tablename": "supervisor_assignments",
+   "indexname": "supervisor_assignments_pkey",
+   "indexdef": "CREATE UNIQUE INDEX supervisor_assignments_pkey ON public.supervisor_assignments USING btree (id)"
+  },
+  {
+   "tablename": "supervisor_assignments",
+   "indexname": "supervisor_assignments_project_idx",
+   "indexdef": "CREATE INDEX supervisor_assignments_project_idx ON public.supervisor_assignments USING btree (project_id, assigned_at DESC)"
+  },
+  {
+   "tablename": "supervisor_assignments",
+   "indexname": "supervisor_assignments_supervisor_idx",
+   "indexdef": "CREATE INDEX supervisor_assignments_supervisor_idx ON public.supervisor_assignments USING btree (supervisor_id, assignment_status)"
+  },
+  {
+   "tablename": "team_members",
+   "indexname": "team_members_one_active_leader_idx",
+   "indexdef": "CREATE UNIQUE INDEX team_members_one_active_leader_idx ON public.team_members USING btree (team_id) WHERE ((member_role = 'leader'::text) AND (status = 'active'::text))"
+  },
+  {
+   "tablename": "team_members",
+   "indexname": "team_members_one_active_team_per_session_idx",
+   "indexdef": "CREATE UNIQUE INDEX team_members_one_active_team_per_session_idx ON public.team_members USING btree (student_id, academic_session_id) WHERE (status = 'active'::text)"
+  },
+  {
+   "tablename": "team_members",
+   "indexname": "team_members_pkey",
+   "indexdef": "CREATE UNIQUE INDEX team_members_pkey ON public.team_members USING btree (id)"
+  },
+  {
+   "tablename": "team_members",
+   "indexname": "team_members_student_idx",
+   "indexdef": "CREATE INDEX team_members_student_idx ON public.team_members USING btree (student_id)"
+  },
+  {
+   "tablename": "team_members",
+   "indexname": "team_members_team_student_key",
+   "indexdef": "CREATE UNIQUE INDEX team_members_team_student_key ON public.team_members USING btree (team_id, student_id)"
+  },
+  {
+   "tablename": "teams",
+   "indexname": "teams_created_by_idx",
+   "indexdef": "CREATE INDEX teams_created_by_idx ON public.teams USING btree (created_by)"
+  },
+  {
+   "tablename": "teams",
+   "indexname": "teams_department_idx",
+   "indexdef": "CREATE INDEX teams_department_idx ON public.teams USING btree (department_id)"
+  },
+  {
+   "tablename": "teams",
+   "indexname": "teams_id_dept_session_key",
+   "indexdef": "CREATE UNIQUE INDEX teams_id_dept_session_key ON public.teams USING btree (id, department_id, academic_session_id)"
+  },
+  {
+   "tablename": "teams",
+   "indexname": "teams_id_session_key",
+   "indexdef": "CREATE UNIQUE INDEX teams_id_session_key ON public.teams USING btree (id, academic_session_id)"
+  },
+  {
+   "tablename": "teams",
+   "indexname": "teams_name_per_session_unique_idx",
+   "indexdef": "CREATE UNIQUE INDEX teams_name_per_session_unique_idx ON public.teams USING btree (academic_session_id, lower(btrim(team_name)))"
+  },
+  {
+   "tablename": "teams",
+   "indexname": "teams_pkey",
+   "indexdef": "CREATE UNIQUE INDEX teams_pkey ON public.teams USING btree (id)"
+  },
+  {
+   "tablename": "teams",
+   "indexname": "teams_session_idx",
+   "indexdef": "CREATE INDEX teams_session_idx ON public.teams USING btree (academic_session_id)"
+  },
+  {
+   "tablename": "teams",
+   "indexname": "teams_team_code_key",
+   "indexdef": "CREATE UNIQUE INDEX teams_team_code_key ON public.teams USING btree (team_code)"
+  }
+ ],
+ "triggers": [
+  {
+   "tbl": "academic_sessions",
+   "trigger_name": "audit_academic_sessions",
+   "action_timing": "AFTER",
+   "ev": "INSERT or UPDATE or DELETE"
+  },
+  {
+   "tbl": "academic_sessions",
+   "trigger_name": "set_updated_at",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "audit_logs",
+   "trigger_name": "audit_logs_no_update_delete",
+   "action_timing": "BEFORE",
+   "ev": "DELETE or UPDATE"
+  },
+  {
+   "tbl": "departments",
+   "trigger_name": "audit_departments",
+   "action_timing": "AFTER",
+   "ev": "UPDATE or DELETE or INSERT"
+  },
+  {
+   "tbl": "departments",
+   "trigger_name": "set_updated_at",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "documents",
+   "trigger_name": "validate_document",
+   "action_timing": "BEFORE",
+   "ev": "INSERT"
+  },
+  {
+   "tbl": "evaluations",
+   "trigger_name": "audit_evaluations",
+   "action_timing": "AFTER",
+   "ev": "INSERT or UPDATE"
+  },
+  {
+   "tbl": "evaluations",
+   "trigger_name": "guard_evaluation_update",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "evaluations",
+   "trigger_name": "notify_on_evaluation_release",
+   "action_timing": "AFTER",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "evaluations",
+   "trigger_name": "set_updated_at",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "evaluations",
+   "trigger_name": "validate_evaluation_insert",
+   "action_timing": "BEFORE",
+   "ev": "INSERT"
+  },
+  {
+   "tbl": "feedback",
+   "trigger_name": "notify_on_feedback",
+   "action_timing": "AFTER",
+   "ev": "INSERT"
+  },
+  {
+   "tbl": "feedback",
+   "trigger_name": "set_updated_at",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "feedback",
+   "trigger_name": "validate_feedback",
+   "action_timing": "BEFORE",
+   "ev": "INSERT"
+  },
+  {
+   "tbl": "milestones",
+   "trigger_name": "guard_milestone_update",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "milestones",
+   "trigger_name": "notify_on_milestone_created",
+   "action_timing": "AFTER",
+   "ev": "INSERT"
+  },
+  {
+   "tbl": "milestones",
+   "trigger_name": "set_updated_at",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "milestones",
+   "trigger_name": "validate_milestone_insert",
+   "action_timing": "BEFORE",
+   "ev": "INSERT"
+  },
+  {
+   "tbl": "milestones",
+   "trigger_name": "validate_milestone_weight",
+   "action_timing": "BEFORE",
+   "ev": "INSERT or UPDATE"
+  },
+  {
+   "tbl": "profiles",
+   "trigger_name": "audit_profiles",
+   "action_timing": "AFTER",
+   "ev": "UPDATE or INSERT"
+  },
+  {
+   "tbl": "profiles",
+   "trigger_name": "guard_profile_update",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "profiles",
+   "trigger_name": "set_updated_at",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "projects",
+   "trigger_name": "audit_projects",
+   "action_timing": "AFTER",
+   "ev": "DELETE or INSERT or UPDATE"
+  },
+  {
+   "tbl": "projects",
+   "trigger_name": "guard_project_update",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "projects",
+   "trigger_name": "notify_on_project_change",
+   "action_timing": "AFTER",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "projects",
+   "trigger_name": "set_updated_at",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "projects",
+   "trigger_name": "validate_project_insert",
+   "action_timing": "BEFORE",
+   "ev": "INSERT"
+  },
+  {
+   "tbl": "proposal_reviews",
+   "trigger_name": "validate_proposal_review",
+   "action_timing": "BEFORE",
+   "ev": "INSERT"
+  },
+  {
+   "tbl": "submissions",
+   "trigger_name": "guard_submission_update",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "submissions",
+   "trigger_name": "notify_on_submission",
+   "action_timing": "AFTER",
+   "ev": "INSERT or UPDATE"
+  },
+  {
+   "tbl": "submissions",
+   "trigger_name": "on_submission_created",
+   "action_timing": "AFTER",
+   "ev": "INSERT"
+  },
+  {
+   "tbl": "submissions",
+   "trigger_name": "set_updated_at",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "submissions",
+   "trigger_name": "validate_submission_insert",
+   "action_timing": "BEFORE",
+   "ev": "INSERT"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "trigger_name": "audit_supervisor_assignments",
+   "action_timing": "AFTER",
+   "ev": "INSERT or UPDATE"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "trigger_name": "notify_on_assignment",
+   "action_timing": "AFTER",
+   "ev": "INSERT"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "trigger_name": "sync_project_supervisor",
+   "action_timing": "AFTER",
+   "ev": "UPDATE or INSERT"
+  },
+  {
+   "tbl": "supervisor_assignments",
+   "trigger_name": "validate_supervisor_assignment",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE or INSERT"
+  },
+  {
+   "tbl": "team_members",
+   "trigger_name": "audit_team_members",
+   "action_timing": "AFTER",
+   "ev": "INSERT or UPDATE"
+  },
+  {
+   "tbl": "team_members",
+   "trigger_name": "enforce_team_size",
+   "action_timing": "BEFORE",
+   "ev": "INSERT or UPDATE"
+  },
+  {
+   "tbl": "team_members",
+   "trigger_name": "guard_team_member_update",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "team_members",
+   "trigger_name": "validate_team_member",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE or INSERT"
+  },
+  {
+   "tbl": "teams",
+   "trigger_name": "audit_teams",
+   "action_timing": "AFTER",
+   "ev": "UPDATE or DELETE or INSERT"
+  },
+  {
+   "tbl": "teams",
+   "trigger_name": "guard_team_update",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "teams",
+   "trigger_name": "set_updated_at",
+   "action_timing": "BEFORE",
+   "ev": "UPDATE"
+  },
+  {
+   "tbl": "teams",
+   "trigger_name": "validate_team",
+   "action_timing": "BEFORE",
+   "ev": "INSERT or UPDATE"
+  }
+ ],
+ "policies": [
+  {
+   "tablename": "academic_sessions",
+   "policyname": "academic_sessions_delete",
+   "cmd": "DELETE",
+   "roles": "{authenticated}",
+   "qual": "( SELECT private.is_admin() AS is_admin)",
+   "with_check": null
+  },
+  {
+   "tablename": "academic_sessions",
+   "policyname": "academic_sessions_insert",
+   "cmd": "INSERT",
+   "roles": "{authenticated}",
+   "qual": null,
+   "with_check": "( SELECT private.is_admin() AS is_admin)"
+  },
+  {
+   "tablename": "academic_sessions",
+   "policyname": "academic_sessions_select",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "((status <> 'archived'::text) OR ( SELECT private.is_admin() AS is_admin))",
+   "with_check": null
+  },
+  {
+   "tablename": "academic_sessions",
+   "policyname": "academic_sessions_update",
+   "cmd": "UPDATE",
+   "roles": "{authenticated}",
+   "qual": "( SELECT private.is_admin() AS is_admin)",
+   "with_check": "( SELECT private.is_admin() AS is_admin)"
+  },
+  {
+   "tablename": "audit_logs",
+   "policyname": "audit_logs_select_admin",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "( SELECT private.is_admin() AS is_admin)",
+   "with_check": null
+  },
+  {
+   "tablename": "departments",
+   "policyname": "departments_delete",
+   "cmd": "DELETE",
+   "roles": "{authenticated}",
+   "qual": "( SELECT private.is_admin() AS is_admin)",
+   "with_check": null
+  },
+  {
+   "tablename": "departments",
+   "policyname": "departments_insert",
+   "cmd": "INSERT",
+   "roles": "{authenticated}",
+   "qual": null,
+   "with_check": "( SELECT private.is_admin() AS is_admin)"
+  },
+  {
+   "tablename": "departments",
+   "policyname": "departments_select",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "((status = 'active'::text) OR ( SELECT private.is_admin() AS is_admin))",
+   "with_check": null
+  },
+  {
+   "tablename": "departments",
+   "policyname": "departments_update",
+   "cmd": "UPDATE",
+   "roles": "{authenticated}",
+   "qual": "( SELECT private.is_admin() AS is_admin)",
+   "with_check": "( SELECT private.is_admin() AS is_admin)"
+  },
+  {
+   "tablename": "documents",
+   "policyname": "documents_delete",
+   "cmd": "DELETE",
+   "roles": "{authenticated}",
+   "qual": "(( SELECT private.is_admin() AS is_admin) OR ((uploaded_by = ( SELECT auth.uid() AS uid)) AND private.project_is_open(project_id) AND ((submission_id IS NULL) OR private.submission_accepts_documents(submission_id))))",
+   "with_check": null
+  },
+  {
+   "tablename": "documents",
+   "policyname": "documents_insert",
+   "cmd": "INSERT",
+   "roles": "{authenticated}",
+   "qual": null,
+   "with_check": "((uploaded_by = ( SELECT auth.uid() AS uid)) AND private.project_is_open(project_id) AND (( SELECT private.is_admin() AS is_admin) OR private.is_project_supervisor(project_id) OR (private.is_active_project_member(project_id) AND ((submission_id IS NULL) OR private.submission_accepts_documents(submission_id)))))"
+  },
+  {
+   "tablename": "documents",
+   "policyname": "documents_select",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "private.can_read_project(project_id)",
+   "with_check": null
+  },
+  {
+   "tablename": "evaluations",
+   "policyname": "evaluations_insert",
+   "cmd": "INSERT",
+   "roles": "{authenticated}",
+   "qual": null,
+   "with_check": "((evaluator_id = ( SELECT auth.uid() AS uid)) AND (released_to_students = false) AND (( SELECT private.is_admin() AS is_admin) OR private.is_project_supervisor(project_id)))"
+  },
+  {
+   "tablename": "evaluations",
+   "policyname": "evaluations_select",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "(( SELECT private.is_admin() AS is_admin) OR (evaluator_id = ( SELECT auth.uid() AS uid)) OR private.is_project_supervisor_read(project_id) OR (released_to_students AND is_current AND private.is_project_member_read(project_id)))",
+   "with_check": null
+  },
+  {
+   "tablename": "evaluations",
+   "policyname": "evaluations_update",
+   "cmd": "UPDATE",
+   "roles": "{authenticated}",
+   "qual": "(( SELECT private.is_admin() AS is_admin) OR (evaluator_id = ( SELECT auth.uid() AS uid)))",
+   "with_check": "(( SELECT private.is_admin() AS is_admin) OR (evaluator_id = ( SELECT auth.uid() AS uid)))"
+  },
+  {
+   "tablename": "feedback",
+   "policyname": "feedback_insert",
+   "cmd": "INSERT",
+   "roles": "{authenticated}",
+   "qual": null,
+   "with_check": "((supervisor_id = ( SELECT auth.uid() AS uid)) AND private.is_project_supervisor(project_id))"
+  },
+  {
+   "tablename": "feedback",
+   "policyname": "feedback_select",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "(( SELECT private.is_admin() AS is_admin) OR (supervisor_id = ( SELECT auth.uid() AS uid)) OR private.is_project_supervisor_read(project_id) OR (private.is_project_member_read(project_id) AND ((student_id IS NULL) OR (student_id = ( SELECT auth.uid() AS uid)))))",
+   "with_check": null
+  },
+  {
+   "tablename": "milestones",
+   "policyname": "milestones_delete",
+   "cmd": "DELETE",
+   "roles": "{authenticated}",
+   "qual": "( SELECT private.is_admin() AS is_admin)",
+   "with_check": null
+  },
+  {
+   "tablename": "milestones",
+   "policyname": "milestones_insert",
+   "cmd": "INSERT",
+   "roles": "{authenticated}",
+   "qual": null,
+   "with_check": "((created_by = ( SELECT auth.uid() AS uid)) AND (( SELECT private.is_admin() AS is_admin) OR private.is_project_supervisor(project_id)))"
+  },
+  {
+   "tablename": "milestones",
+   "policyname": "milestones_select",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "private.can_read_project(project_id)",
+   "with_check": null
+  },
+  {
+   "tablename": "milestones",
+   "policyname": "milestones_update",
+   "cmd": "UPDATE",
+   "roles": "{authenticated}",
+   "qual": "(( SELECT private.is_admin() AS is_admin) OR private.is_project_supervisor(project_id))",
+   "with_check": "(( SELECT private.is_admin() AS is_admin) OR private.is_project_supervisor(project_id))"
+  },
+  {
+   "tablename": "notifications",
+   "policyname": "notifications_delete_own",
+   "cmd": "DELETE",
+   "roles": "{authenticated}",
+   "qual": "((recipient_id = ( SELECT auth.uid() AS uid)) AND (( SELECT private.app_role() AS app_role) IS NOT NULL))",
+   "with_check": null
+  },
+  {
+   "tablename": "notifications",
+   "policyname": "notifications_select_own",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "((recipient_id = ( SELECT auth.uid() AS uid)) AND (( SELECT private.app_role() AS app_role) IS NOT NULL))",
+   "with_check": null
+  },
+  {
+   "tablename": "notifications",
+   "policyname": "notifications_update_own",
+   "cmd": "UPDATE",
+   "roles": "{authenticated}",
+   "qual": "((recipient_id = ( SELECT auth.uid() AS uid)) AND (( SELECT private.app_role() AS app_role) IS NOT NULL))",
+   "with_check": "((recipient_id = ( SELECT auth.uid() AS uid)) AND (( SELECT private.app_role() AS app_role) IS NOT NULL))"
+  },
+  {
+   "tablename": "profiles",
+   "policyname": "profiles_select",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "private.can_view_profile(id)",
+   "with_check": null
+  },
+  {
+   "tablename": "profiles",
+   "policyname": "profiles_update_own",
+   "cmd": "UPDATE",
+   "roles": "{authenticated}",
+   "qual": "(id = ( SELECT auth.uid() AS uid))",
+   "with_check": "(id = ( SELECT auth.uid() AS uid))"
+  },
+  {
+   "tablename": "projects",
+   "policyname": "projects_delete",
+   "cmd": "DELETE",
+   "roles": "{authenticated}",
+   "qual": "(( SELECT private.is_admin() AS is_admin) OR (private.is_project_leader(id) AND (project_status = 'draft'::text) AND (proposal_revision = 0)))",
+   "with_check": null
+  },
+  {
+   "tablename": "projects",
+   "policyname": "projects_insert",
+   "cmd": "INSERT",
+   "roles": "{authenticated}",
+   "qual": null,
+   "with_check": "(( SELECT private.is_admin() AS is_admin) OR ((created_by = ( SELECT auth.uid() AS uid)) AND private.is_team_leader(team_id) AND (proposal_status = 'draft'::text) AND (project_status = 'draft'::text) AND (assigned_supervisor_id IS NULL)))"
+  },
+  {
+   "tablename": "projects",
+   "policyname": "projects_select",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "private.can_read_project(id)",
+   "with_check": null
+  },
+  {
+   "tablename": "projects",
+   "policyname": "projects_update",
+   "cmd": "UPDATE",
+   "roles": "{authenticated}",
+   "qual": "(( SELECT private.is_admin() AS is_admin) OR private.is_project_supervisor(id) OR (private.is_project_leader(id) AND (proposal_status = ANY (ARRAY['draft'::text, 'revision_requested'::text]))))",
+   "with_check": "(( SELECT private.is_admin() AS is_admin) OR private.is_project_supervisor(id) OR private.is_project_leader(id))"
+  },
+  {
+   "tablename": "proposal_reviews",
+   "policyname": "proposal_reviews_insert",
+   "cmd": "INSERT",
+   "roles": "{authenticated}",
+   "qual": null,
+   "with_check": "((reviewer_id = ( SELECT auth.uid() AS uid)) AND (( SELECT private.is_admin() AS is_admin) OR private.is_project_supervisor(project_id)))"
+  },
+  {
+   "tablename": "proposal_reviews",
+   "policyname": "proposal_reviews_select",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "private.can_read_project(project_id)",
+   "with_check": null
+  },
+  {
+   "tablename": "proposal_revisions",
+   "policyname": "proposal_revisions_select",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "private.can_read_project(project_id)",
+   "with_check": null
+  },
+  {
+   "tablename": "submissions",
+   "policyname": "submissions_insert",
+   "cmd": "INSERT",
+   "roles": "{authenticated}",
+   "qual": null,
+   "with_check": "((submitted_by = ( SELECT auth.uid() AS uid)) AND (submission_status = 'submitted'::text) AND private.is_active_project_member(project_id))"
+  },
+  {
+   "tablename": "submissions",
+   "policyname": "submissions_select",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "private.can_read_project(project_id)",
+   "with_check": null
+  },
+  {
+   "tablename": "submissions",
+   "policyname": "submissions_update",
+   "cmd": "UPDATE",
+   "roles": "{authenticated}",
+   "qual": "(( SELECT private.is_admin() AS is_admin) OR private.is_project_supervisor(project_id))",
+   "with_check": "(( SELECT private.is_admin() AS is_admin) OR private.is_project_supervisor(project_id))"
+  },
+  {
+   "tablename": "supervisor_assignments",
+   "policyname": "supervisor_assignments_insert",
+   "cmd": "INSERT",
+   "roles": "{authenticated}",
+   "qual": null,
+   "with_check": "(( SELECT private.is_admin() AS is_admin) AND (assigned_by = ( SELECT auth.uid() AS uid)))"
+  },
+  {
+   "tablename": "supervisor_assignments",
+   "policyname": "supervisor_assignments_select",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "(( SELECT private.is_admin() AS is_admin) OR (supervisor_id = ( SELECT auth.uid() AS uid)) OR private.is_project_member_read(project_id))",
+   "with_check": null
+  },
+  {
+   "tablename": "supervisor_assignments",
+   "policyname": "supervisor_assignments_update",
+   "cmd": "UPDATE",
+   "roles": "{authenticated}",
+   "qual": "( SELECT private.is_admin() AS is_admin)",
+   "with_check": "( SELECT private.is_admin() AS is_admin)"
+  },
+  {
+   "tablename": "team_members",
+   "policyname": "team_members_insert",
+   "cmd": "INSERT",
+   "roles": "{authenticated}",
+   "qual": null,
+   "with_check": "(( SELECT private.is_admin() AS is_admin) OR ((student_id = ( SELECT auth.uid() AS uid)) AND (member_role = 'leader'::text) AND (status = 'active'::text) AND private.is_team_creator(team_id) AND (NOT private.team_has_members(team_id))) OR ((member_role = 'member'::text) AND (status = 'active'::text) AND private.is_team_leader(team_id)))"
+  },
+  {
+   "tablename": "team_members",
+   "policyname": "team_members_select",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "(( SELECT private.is_admin() AS is_admin) OR (student_id = ( SELECT auth.uid() AS uid)) OR private.is_team_member_read(team_id) OR private.is_team_supervisor_read(team_id))",
+   "with_check": null
+  },
+  {
+   "tablename": "team_members",
+   "policyname": "team_members_update",
+   "cmd": "UPDATE",
+   "roles": "{authenticated}",
+   "qual": "(( SELECT private.is_admin() AS is_admin) OR (student_id = ( SELECT auth.uid() AS uid)) OR private.is_team_leader(team_id))",
+   "with_check": "(( SELECT private.is_admin() AS is_admin) OR (student_id = ( SELECT auth.uid() AS uid)) OR private.is_team_leader(team_id))"
+  },
+  {
+   "tablename": "teams",
+   "policyname": "teams_delete",
+   "cmd": "DELETE",
+   "roles": "{authenticated}",
+   "qual": "( SELECT private.is_admin() AS is_admin)",
+   "with_check": null
+  },
+  {
+   "tablename": "teams",
+   "policyname": "teams_insert",
+   "cmd": "INSERT",
+   "roles": "{authenticated}",
+   "qual": null,
+   "with_check": "(( SELECT private.is_admin() AS is_admin) OR (( SELECT private.is_student() AS is_student) AND (created_by = ( SELECT auth.uid() AS uid)) AND (status = 'forming'::text) AND (department_id = ( SELECT private.my_department_id() AS my_department_id))))"
+  },
+  {
+   "tablename": "teams",
+   "policyname": "teams_select",
+   "cmd": "SELECT",
+   "roles": "{authenticated}",
+   "qual": "(( SELECT private.is_admin() AS is_admin) OR (created_by = ( SELECT auth.uid() AS uid)) OR private.is_team_member_read(id) OR private.is_team_supervisor_read(id))",
+   "with_check": null
+  },
+  {
+   "tablename": "teams",
+   "policyname": "teams_update",
+   "cmd": "UPDATE",
+   "roles": "{authenticated}",
+   "qual": "(( SELECT private.is_admin() AS is_admin) OR private.is_team_leader(id))",
+   "with_check": "(( SELECT private.is_admin() AS is_admin) OR private.is_team_leader(id))"
+  }
+ ],
+ "functions": [
+  {
+   "sch": "private",
+   "proname": "active_supervisor_id",
+   "args": "p_project uuid",
+   "result": "uuid",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "app_role",
+   "args": "",
+   "result": "text",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "audit_change",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "can_delete_storage_object",
+   "args": "p_bucket text, p_name text, p_owner_id text",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "can_read_project",
+   "args": "p_project_id uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "can_read_storage_object",
+   "args": "p_bucket text, p_name text",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "can_upload_storage_object",
+   "args": "p_bucket text, p_name text",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "can_view_profile",
+   "args": "p_profile_id uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "criteria_scores_valid",
+   "args": "p_scores jsonb, p_total numeric",
+   "result": "boolean",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "enforce_team_size",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "guard_evaluation_update",
+   "args": "",
+   "result": "trigger",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "guard_milestone_update",
+   "args": "",
+   "result": "trigger",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "guard_profile_update",
+   "args": "",
+   "result": "trigger",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "guard_project_update",
+   "args": "",
+   "result": "trigger",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "guard_submission_update",
+   "args": "",
+   "result": "trigger",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "guard_team_member_update",
+   "args": "",
+   "result": "trigger",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "guard_team_update",
+   "args": "",
+   "result": "trigger",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "handle_new_user",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "has_current_final_evaluation",
+   "args": "p_project uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "has_matching_review",
+   "args": "p_project uuid, p_revision integer, p_status text, p_reviewer uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "is_active_project_member",
+   "args": "p_project_id uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "is_active_team_member",
+   "args": "p_team_id uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "is_admin",
+   "args": "",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "is_project_leader",
+   "args": "p_project_id uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "is_project_member_read",
+   "args": "p_project_id uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "is_project_supervisor",
+   "args": "p_project_id uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "is_project_supervisor_read",
+   "args": "p_project_id uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "is_student",
+   "args": "",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "is_team_creator",
+   "args": "p_team_id uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "is_team_leader",
+   "args": "p_team_id uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "is_team_member_read",
+   "args": "p_team_id uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "is_team_supervisor_read",
+   "args": "p_team_id uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "is_trusted_caller",
+   "args": "",
+   "result": "boolean",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "is_worker",
+   "args": "",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "max_team_size",
+   "args": "",
+   "result": "integer",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "milestone_status",
+   "args": "p_milestone uuid",
+   "result": "TABLE(milestone_status text)",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "milestone_transition_allowed",
+   "args": "p_old text, p_new text",
+   "result": "boolean",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "my_department_id",
+   "args": "",
+   "result": "uuid",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "notify_on_assignment",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "notify_on_evaluation_release",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "notify_on_feedback",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "notify_on_milestone_created",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "notify_on_project_change",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "notify_on_submission",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "notify_project_team",
+   "args": "p_project uuid, p_type text, p_title text, p_message text, p_submission uuid, p_milestone uuid, p_exclude uuid",
+   "result": "void",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": false
+  },
+  {
+   "sch": "private",
+   "proname": "notify_user",
+   "args": "p_recipient uuid, p_type text, p_title text, p_message text, p_project uuid, p_submission uuid, p_milestone uuid",
+   "result": "void",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": false
+  },
+  {
+   "sch": "private",
+   "proname": "on_submission_created",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "prevent_audit_mutation",
+   "args": "",
+   "result": "trigger",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "profile_role",
+   "args": "p_profile uuid",
+   "result": "TABLE(role text)",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "project_is_open",
+   "args": "p_project_id uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "project_state",
+   "args": "p_project uuid",
+   "result": "TABLE(proposal_status text, project_status text)",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "project_team_student",
+   "args": "p_project uuid, p_student uuid",
+   "result": "TABLE(ok integer)",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "project_transition_allowed",
+   "args": "p_old text, p_new text",
+   "result": "boolean",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "proposal_transition_allowed",
+   "args": "p_old text, p_new text",
+   "result": "boolean",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "safe_uuid",
+   "args": "p_text text",
+   "result": "uuid",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "set_updated_at",
+   "args": "",
+   "result": "trigger",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "snapshot_proposal",
+   "args": "p_project uuid, p_revision integer, p_title text, p_abstract text, p_description text, p_category text, p_by uuid",
+   "result": "void",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "storage_path_project",
+   "args": "p_name text",
+   "result": "uuid",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "student_in_team",
+   "args": "p_student uuid, p_team uuid, p_active_only boolean",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "submission_accepts_documents",
+   "args": "p_submission_id uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "submission_revisions",
+   "args": "p_project uuid, p_milestone uuid, p_type text",
+   "result": "TABLE(revision_number integer)",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "submission_transition_allowed",
+   "args": "p_old text, p_new text",
+   "result": "boolean",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "sync_profile_email",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "sync_project_supervisor",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "team_has_members",
+   "args": "p_team_id uuid",
+   "result": "boolean",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "validate_document",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "validate_evaluation_insert",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "validate_feedback",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "validate_milestone_insert",
+   "args": "",
+   "result": "trigger",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "validate_milestone_weight",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "validate_project_insert",
+   "args": "",
+   "result": "trigger",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "validate_proposal_review",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "validate_submission_insert",
+   "args": "",
+   "result": "trigger",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "validate_supervisor_assignment",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "validate_team",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "private",
+   "proname": "validate_team_member",
+   "args": "",
+   "result": "trigger",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "public",
+   "proname": "admin_set_account_status",
+   "args": "p_user_id uuid, p_status text",
+   "result": "profiles",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "public",
+   "proname": "admin_set_user_role",
+   "args": "p_user_id uuid, p_role text",
+   "result": "profiles",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "public",
+   "proname": "admin_update_profile_details",
+   "args": "p_user_id uuid, p_department_id uuid, p_registration_number text",
+   "result": "profiles",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "public",
+   "proname": "admin_update_supervisor_details",
+   "args": "p_user_id uuid, p_designation text, p_expertise text[], p_capacity integer",
+   "result": "profiles",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "public",
+   "proname": "assign_supervisor",
+   "args": "p_project_id uuid, p_supervisor_id uuid",
+   "result": "supervisor_assignments",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "public",
+   "proname": "create_team",
+   "args": "p_team_name text",
+   "result": "teams",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "public",
+   "proname": "find_student_by_email",
+   "args": "p_email text",
+   "result": "TABLE(id uuid, full_name text, registration_number text)",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "public",
+   "proname": "find_student_by_registration",
+   "args": "p_registration_number text",
+   "result": "TABLE(id uuid, full_name text, registration_number text)",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "public",
+   "proname": "mark_overdue_milestones",
+   "args": "",
+   "result": "integer",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": false
+  },
+  {
+   "sch": "public",
+   "proname": "notify_upcoming_milestone_deadlines",
+   "args": "p_days_ahead integer",
+   "result": "integer",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": false
+  },
+  {
+   "sch": "public",
+   "proname": "review_proposal",
+   "args": "p_project_id uuid, p_decision text, p_comments text",
+   "result": "projects",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "public",
+   "proname": "review_submission",
+   "args": "p_submission_id uuid, p_decision text, p_feedback text",
+   "result": "submissions",
+   "secdef": false,
+   "anon_x": false,
+   "auth_x": true
+  },
+  {
+   "sch": "public",
+   "proname": "transfer_team_leadership",
+   "args": "p_team_id uuid, p_new_leader uuid",
+   "result": "void",
+   "secdef": true,
+   "anon_x": false,
+   "auth_x": true
+  }
+ ],
+ "views": [
+  {
+   "table_name": "v_project_activity"
+  },
+  {
+   "table_name": "v_project_final_marks"
+  },
+  {
+   "table_name": "v_project_overview"
+  },
+  {
+   "table_name": "v_supervisor_load"
+  }
+ ],
+ "tablegrants": [
+  {
+   "table_name": "academic_sessions",
+   "grantee": "authenticated",
+   "privs": "DELETE,INSERT,SELECT,UPDATE"
+  },
+  {
+   "table_name": "academic_sessions",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "audit_logs",
+   "grantee": "authenticated",
+   "privs": "SELECT"
+  },
+  {
+   "table_name": "audit_logs",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "departments",
+   "grantee": "authenticated",
+   "privs": "DELETE,INSERT,SELECT,UPDATE"
+  },
+  {
+   "table_name": "departments",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "documents",
+   "grantee": "authenticated",
+   "privs": "DELETE,INSERT,SELECT"
+  },
+  {
+   "table_name": "documents",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "evaluations",
+   "grantee": "authenticated",
+   "privs": "INSERT,SELECT"
+  },
+  {
+   "table_name": "evaluations",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "feedback",
+   "grantee": "authenticated",
+   "privs": "INSERT,SELECT"
+  },
+  {
+   "table_name": "feedback",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "milestones",
+   "grantee": "authenticated",
+   "privs": "DELETE,INSERT,SELECT,UPDATE"
+  },
+  {
+   "table_name": "milestones",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "notifications",
+   "grantee": "authenticated",
+   "privs": "DELETE,SELECT"
+  },
+  {
+   "table_name": "notifications",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "profiles",
+   "grantee": "authenticated",
+   "privs": "SELECT"
+  },
+  {
+   "table_name": "profiles",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "projects",
+   "grantee": "authenticated",
+   "privs": "DELETE,INSERT,SELECT,UPDATE"
+  },
+  {
+   "table_name": "projects",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "proposal_reviews",
+   "grantee": "authenticated",
+   "privs": "INSERT,SELECT"
+  },
+  {
+   "table_name": "proposal_reviews",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "proposal_revisions",
+   "grantee": "authenticated",
+   "privs": "SELECT"
+  },
+  {
+   "table_name": "proposal_revisions",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "submissions",
+   "grantee": "authenticated",
+   "privs": "INSERT,SELECT,UPDATE"
+  },
+  {
+   "table_name": "submissions",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "supervisor_assignments",
+   "grantee": "authenticated",
+   "privs": "INSERT,SELECT,UPDATE"
+  },
+  {
+   "table_name": "supervisor_assignments",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "team_members",
+   "grantee": "authenticated",
+   "privs": "INSERT,SELECT,UPDATE"
+  },
+  {
+   "table_name": "team_members",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "teams",
+   "grantee": "authenticated",
+   "privs": "DELETE,INSERT,SELECT,UPDATE"
+  },
+  {
+   "table_name": "teams",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "v_project_activity",
+   "grantee": "authenticated",
+   "privs": "SELECT"
+  },
+  {
+   "table_name": "v_project_activity",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "v_project_final_marks",
+   "grantee": "authenticated",
+   "privs": "SELECT"
+  },
+  {
+   "table_name": "v_project_final_marks",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "v_project_overview",
+   "grantee": "authenticated",
+   "privs": "SELECT"
+  },
+  {
+   "table_name": "v_project_overview",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  },
+  {
+   "table_name": "v_supervisor_load",
+   "grantee": "authenticated",
+   "privs": "SELECT"
+  },
+  {
+   "table_name": "v_supervisor_load",
+   "grantee": "service_role",
+   "privs": "DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE"
+  }
+ ],
+ "colgrants": [
+  {
+   "table_name": "academic_sessions",
+   "grantee": "authenticated",
+   "cols": "created_at,end_date,id,session_name,start_date,status,updated_at",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "academic_sessions",
+   "grantee": "authenticated",
+   "cols": "created_at,end_date,id,session_name,start_date,status,updated_at",
+   "privilege_type": "UPDATE"
+  },
+  {
+   "table_name": "departments",
+   "grantee": "authenticated",
+   "cols": "created_at,department_code,department_name,description,id,status,updated_at",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "departments",
+   "grantee": "authenticated",
+   "cols": "created_at,department_code,department_name,description,id,status,updated_at",
+   "privilege_type": "UPDATE"
+  },
+  {
+   "table_name": "documents",
+   "grantee": "authenticated",
+   "cols": "bucket_name,created_at,document_category,file_name,file_path,file_size,file_type,id,mime_type,project_id,submission_id,uploaded_by",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "evaluations",
+   "grantee": "authenticated",
+   "cols": "comments,created_at,criteria_scores,evaluation_date,evaluation_type,evaluator_id,id,is_current,marks_obtained,milestone_id,project_id,released_to_students,revision_number,supersedes_id,total_marks,updated_at",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "evaluations",
+   "grantee": "authenticated",
+   "cols": "released_to_students",
+   "privilege_type": "UPDATE"
+  },
+  {
+   "table_name": "feedback",
+   "grantee": "authenticated",
+   "cols": "created_at,feedback_text,feedback_type,id,milestone_id,project_id,student_id,submission_id,supersedes_id,supervisor_id,updated_at",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "milestones",
+   "grantee": "authenticated",
+   "cols": "completion_date,completion_percentage,created_at,created_by,description,due_date,id,milestone_number,milestone_status,milestone_title,project_id,start_date,updated_at,weight_percentage",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "milestones",
+   "grantee": "authenticated",
+   "cols": "completion_date,completion_percentage,created_at,created_by,description,due_date,id,milestone_number,milestone_status,milestone_title,project_id,start_date,updated_at,weight_percentage",
+   "privilege_type": "UPDATE"
+  },
+  {
+   "table_name": "notifications",
+   "grantee": "authenticated",
+   "cols": "is_read,read_at",
+   "privilege_type": "UPDATE"
+  },
+  {
+   "table_name": "profiles",
+   "grantee": "authenticated",
+   "cols": "avatar_url,full_name,phone",
+   "privilege_type": "UPDATE"
+  },
+  {
+   "table_name": "projects",
+   "grantee": "authenticated",
+   "cols": "abstract,academic_session_id,actual_completion_date,assigned_supervisor_id,category,created_at,created_by,department_id,description,expected_completion_date,id,priority,project_code,project_status,project_title,proposal_revision,proposal_status,start_date,team_id,updated_at",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "projects",
+   "grantee": "authenticated",
+   "cols": "abstract,academic_session_id,actual_completion_date,assigned_supervisor_id,category,created_at,created_by,department_id,description,expected_completion_date,id,priority,project_code,project_status,project_title,proposal_revision,proposal_status,start_date,team_id,updated_at",
+   "privilege_type": "UPDATE"
+  },
+  {
+   "table_name": "proposal_reviews",
+   "grantee": "authenticated",
+   "cols": "comments,created_at,id,project_id,review_status,reviewed_at,reviewer_id,revision_number",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "submissions",
+   "grantee": "authenticated",
+   "cols": "created_at,description,id,milestone_id,project_id,reviewed_at,reviewed_by,revision_number,submission_status,submission_type,submitted_at,submitted_by,title,updated_at",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "submissions",
+   "grantee": "authenticated",
+   "cols": "created_at,description,id,milestone_id,project_id,reviewed_at,reviewed_by,revision_number,submission_status,submission_type,submitted_at,submitted_by,title,updated_at",
+   "privilege_type": "UPDATE"
+  },
+  {
+   "table_name": "supervisor_assignments",
+   "grantee": "authenticated",
+   "cols": "assigned_at,assigned_by,assignment_status,created_at,ended_at,id,project_id,supervisor_id",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "supervisor_assignments",
+   "grantee": "authenticated",
+   "cols": "assigned_at,assigned_by,assignment_status,created_at,ended_at,id,project_id,supervisor_id",
+   "privilege_type": "UPDATE"
+  },
+  {
+   "table_name": "team_members",
+   "grantee": "authenticated",
+   "cols": "academic_session_id,id,joined_at,left_at,member_role,status,student_id,team_id",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "team_members",
+   "grantee": "authenticated",
+   "cols": "academic_session_id,id,joined_at,left_at,member_role,status,student_id,team_id",
+   "privilege_type": "UPDATE"
+  },
+  {
+   "table_name": "teams",
+   "grantee": "authenticated",
+   "cols": "academic_session_id,created_at,created_by,department_id,id,status,team_code,team_name,updated_at",
+   "privilege_type": "INSERT"
+  },
+  {
+   "table_name": "teams",
+   "grantee": "authenticated",
+   "cols": "academic_session_id,created_at,created_by,department_id,id,status,team_code,team_name,updated_at",
+   "privilege_type": "UPDATE"
+  }
+ ],
+ "storagePolicies": [
+  {
+   "tablename": "objects",
+   "policyname": "avatars: authenticated read",
+   "cmd": "SELECT"
+  },
+  {
+   "tablename": "objects",
+   "policyname": "avatars: delete own folder",
+   "cmd": "DELETE"
+  },
+  {
+   "tablename": "objects",
+   "policyname": "avatars: update own folder",
+   "cmd": "UPDATE"
+  },
+  {
+   "tablename": "objects",
+   "policyname": "avatars: write own folder",
+   "cmd": "INSERT"
+  },
+  {
+   "tablename": "objects",
+   "policyname": "project files: delete own or admin",
+   "cmd": "DELETE"
+  },
+  {
+   "tablename": "objects",
+   "policyname": "project files: read if you can read the project",
+   "cmd": "SELECT"
+  },
+  {
+   "tablename": "objects",
+   "policyname": "project files: upload if you can contribute to the project",
+   "cmd": "INSERT"
+  }
+ ],
+ "buckets": [
+  {
+   "id": "avatars",
+   "public": false,
+   "file_size_limit": 2097152,
+   "allowed_mime_types": [
+    "image/png",
+    "image/jpeg",
+    "image/webp"
+   ]
+  },
+  {
+   "id": "project-documents",
+   "public": false,
+   "file_size_limit": 26214400,
+   "allowed_mime_types": [
+    "application/pdf",
+    "application/msword",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/vnd.ms-powerpoint",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "application/vnd.ms-excel",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "text/plain",
+    "image/png",
+    "image/jpeg"
+   ]
+  },
+  {
+   "id": "project-submissions",
+   "public": false,
+   "file_size_limit": 52428800,
+   "allowed_mime_types": [
+    "application/pdf",
+    "application/msword",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/vnd.ms-powerpoint",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "application/vnd.ms-excel",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "text/plain",
+    "image/png",
+    "image/jpeg",
+    "application/zip",
+    "application/x-zip-compressed",
+    "video/mp4"
+   ]
+  }
+ ]
+}

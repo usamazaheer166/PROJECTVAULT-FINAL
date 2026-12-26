@@ -1,0 +1,52 @@
+{
+  "name": "projectvault",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "test": "npm run test:auth && npm run test:backend",
+    "test:auth": "node --import ./tests/support/register-alias.mjs --test tests/unit.test.mjs tests/services.test.mjs tests/bootstrap.test.mjs",
+    "test:backend": "node --test tests/backend/*.test.js",
+    "test:integration": "node scripts/run-integration.mjs",
+    "bootstrap-admin": "node scripts/bootstrap-admin.mjs",
+    "qa:unit": "vitest run --config qa/vitest.config.mjs qa/unit qa/components",
+    "qa:contract": "vitest run --config qa/vitest.config.mjs qa/contract",
+    "qa:audit": "node qa/security/static-audit.mjs",
+    "qa:smoke": "node qa/smoke/http-smoke.mjs",
+    "qa:e2e": "npx playwright test --config qa/e2e/playwright.config.mjs",
+    "qa:db": "node qa/db/run-extra.mjs",
+    "test:db": "npm --prefix supabase/tests/runner install --no-audit --no-fund && node supabase/tests/runner/run.mjs",
+    "test:all": "npm test && npm run qa:unit && npm run qa:contract && npm run qa:audit && npm run qa:db"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/sora": "^5.3.1",
+    "@supabase/ssr": "^0.10.3",
+    "@supabase/supabase-js": "^2.120.1",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.89.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sonner": "^2.0.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.5.1",
+    "jsdom": "^26.1.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "vitest": "^3.2.7"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  }
+}

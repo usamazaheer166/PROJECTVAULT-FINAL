@@ -1,0 +1,279 @@
+@import "tailwindcss";
+@source not "../supabase";
+@source not "../tests";
+@source not "../qa";
+
+/* Self-hosted variable fonts (zero build-time network calls, Turbopack/Windows safe) */
+@font-face {
+  font-family: "Manrope Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/manrope-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Manrope Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Sora Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("/fonts/sora-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Sora Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("/fonts/sora-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/*
+ * ProjectVault Design System — MIDNIGHT INDIGO + ELECTRIC VIOLET
+ * Default: Dark Midnight Indigo (#0B1020 / #111A2E / #7C3AED / #A78BFA / #22D3EE / #F4F6FB / #94A3B8)
+ * Optional: Light Ice White (#F4F6FB canvas / #FFFFFF cards / #7C3AED violet / #0B1020 text)
+ * Zero green primary theme.
+ */
+:root,
+html[data-theme="dark"] {
+  --pv-night: #0b1020;       /* Midnight Navy — primary dark background */
+  --pv-deep: #111a2e;        /* Deep Navy Surface — secondary surface */
+  --pv-board: #0d1426;       /* Dashboard workspace canvas */
+  --pv-panel: #141f38;       /* Card surface */
+  --pv-raised: #1b294a;      /* Elevated card / modal surface */
+  --pv-electric: #7c3aed;    /* Electric Violet — primary accent */
+  --pv-electric-2: #9333ea;  /* Deep Violet gradient stop */
+  --pv-glow: #a78bfa;        /* Lavender — soft accent */
+  --pv-aqua: #22d3ee;        /* Cyan Accent — secondary highlight */
+  --pv-frost: #f4f6fb;       /* Ice White — primary text */
+  --pv-mist: #94a3b8;        /* Muted Text — secondary text */
+  --pv-line: rgb(167 139 250 / 0.16);
+  --pv-line-strong: rgb(167 139 250 / 0.30);
+  --pv-warn: #f5b544;
+  --pv-danger: #fb7185;
+  --pv-surface-bg: linear-gradient(160deg, rgb(27 41 74 / 0.72), rgb(20 31 56 / 0.62) 48%, rgb(17 26 46 / 0.78));
+  --pv-surface-strong-bg: linear-gradient(150deg, #1d2b4e, #141f38 55%, #0f172b);
+  --pv-shadow-glow: 0 0 0 1px rgb(167 139 250 / 0.22), 0 18px 50px -18px rgb(124 58 237 / 0.55);
+  --pv-shadow-panel: 0 1px 0 0 rgb(255 255 255 / 0.05) inset, 0 20px 44px -24px rgb(4 7 18 / 0.85);
+  --pv-grid-line: rgb(167 139 250 / 0.08);
+  --pv-skeleton-bg: rgb(167 139 250 / 0.10);
+  --pv-skeleton-shine: rgb(167 139 250 / 0.18);
+  --pv-text-grad: linear-gradient(100deg, #f4f6fb 8%, #a78bfa 54%, #22d3ee 94%);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --pv-night: #f4f6fb;       /* Ice White canvas */
+  --pv-deep: #ffffff;        /* Pure white surface */
+  --pv-board: #eef2fa;       /* Crisp light workspace */
+  --pv-panel: #ffffff;       /* White cards */
+  --pv-raised: #f8faff;      /* Elevated card surface */
+  --pv-electric: #7c3aed;    /* Electric Violet */
+  --pv-electric-2: #6d28d9;  /* Rich Violet stop */
+  --pv-glow: #6d28d9;        /* Accessible deep violet text on light */
+  --pv-aqua: #0891b2;        /* Accessible cyan on light */
+  --pv-frost: #0b1020;       /* Deep Midnight Navy typography */
+  --pv-mist: #475569;        /* High-contrast slate muted text */
+  --pv-line: rgb(15 23 42 / 0.10);
+  --pv-line-strong: rgb(124 58 237 / 0.24);
+  --pv-warn: #d97706;
+  --pv-danger: #e11d48;
+  --pv-surface-bg: linear-gradient(160deg, rgb(255 255 255 / 0.96), rgb(248 250 255 / 0.92));
+  --pv-surface-strong-bg: linear-gradient(155deg, #ffffff, #f8faff 65%, #f1f5fd);
+  --pv-shadow-glow: 0 0 0 1px rgb(124 58 237 / 0.18), 0 18px 40px -18px rgb(124 58 237 / 0.28);
+  --pv-shadow-panel: 0 1px 2px 0 rgb(15 23 42 / 0.05), 0 12px 32px -18px rgb(15 23 42 / 0.14);
+  --pv-grid-line: rgb(124 58 237 / 0.06);
+  --pv-skeleton-bg: rgb(15 23 42 / 0.07);
+  --pv-skeleton-shine: rgb(124 58 237 / 0.12);
+  --pv-text-grad: linear-gradient(100deg, #0b1020 8%, #7c3aed 54%, #0891b2 94%);
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Sora Variable", "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-night: var(--pv-night);
+  --color-deep: var(--pv-deep);
+  --color-board: var(--pv-board);
+  --color-panel: var(--pv-panel);
+  --color-raised: var(--pv-raised);
+  --color-electric: var(--pv-electric);
+  --color-aqua: var(--pv-aqua);
+  --color-glow: var(--pv-glow);
+  --color-frost: var(--pv-frost);
+  --color-mist: var(--pv-mist);
+  --color-line: var(--pv-line);
+  --color-line-strong: var(--pv-line-strong);
+  --color-warn: var(--pv-warn);
+  --color-danger: var(--pv-danger);
+
+  --shadow-glow: var(--pv-shadow-glow);
+  --shadow-panel: var(--pv-shadow-panel);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-night);
+    color: var(--color-frost);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: rgb(124 58 237 / 0.35); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-aqua); outline-offset: 2px; }
+}
+
+@layer components {
+  /* Layered card surface with luminous hairline border. */
+  .surface {
+    background: var(--pv-surface-bg);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-panel);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .surface-strong {
+    background: var(--pv-surface-strong-bg);
+    border: 1px solid var(--color-line-strong);
+    box-shadow: var(--shadow-panel);
+  }
+  .text-gradient {
+    background: var(--pv-text-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, var(--pv-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--pv-grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .scrollbar-thin { scrollbar-width: thin; scrollbar-color: rgb(167 139 250 / 0.32) transparent; }
+
+  /* Pointer-driven card light; --mx/--my are set by the TiltCard component. */
+  .spotlight { position: relative; isolation: isolate; }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(124 58 237 / 0.14), transparent 45%);
+    z-index: -1;
+  }
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    padding: 1px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(34 211 238 / 0.7), rgb(124 58 237 / 0.35) 42%, transparent 72%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  .spotlight:hover::before, .spotlight:hover::after { opacity: 1; }
+
+  /* Persistent Midnight Slate Sidebar styling (dark in both themes per design spec). */
+  .sidebar-dark {
+    background: linear-gradient(180deg, #111a2e 0%, #0b1020 100%);
+    color: #f4f6fb;
+    border-color: rgb(167 139 250 / 0.16);
+  }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes vault-ripple {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.55; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+@keyframes vault-ripple-ring {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+@keyframes grid-drift { to { background-position: 56px 56px; } }
+@keyframes orb-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, -4%, 0) scale(1.08); }
+}
+@keyframes particle-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: 0.8; }
+  100% { transform: translate3d(12px, -120px, 0); opacity: 0; }
+}
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+
+.animate-grid-drift { animation: grid-drift 14s linear infinite; }
+.animate-orb { animation: orb-drift 16s ease-in-out infinite; }
+.animate-particle { animation: particle-rise linear infinite; }
+
+/* Global click ripple (see components/effects/ClickRipple.jsx). */
+.vault-ripple {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 9999px;
+  z-index: 70;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgb(124 58 237 / 0.24), rgb(34 211 238 / 0.09) 48%, transparent 70%);
+  animation: vault-ripple 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.vault-ripple-ring {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 9999px;
+  z-index: 70;
+  width: 120px;
+  height: 120px;
+  border: 1.5px solid rgb(167 139 250 / 0.58);
+  box-shadow: 0 0 18px rgb(124 58 237 / 0.4);
+  animation: vault-ripple-ring 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.vault-ripple-ring.delay { animation-delay: 110ms; opacity: 0; width: 170px; height: 170px; }
+
+.skeleton { position: relative; overflow: hidden; background: var(--pv-skeleton-bg); }
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--pv-skeleton-shine), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .vault-ripple, .vault-ripple-ring { display: none; }
+}

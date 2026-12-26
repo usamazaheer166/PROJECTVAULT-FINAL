@@ -1,0 +1,45 @@
+# ProjectVault - Supabase CLI configuration (local development only).
+# Created by Cloud 2 (database). Linking to a hosted project is done by the owner:
+#   supabase link --project-ref <your-project-ref>      (nothing here is linked or deployed)
+project_id = "projectvault"
+
+[api]
+enabled = true
+port = 54321
+# ONLY `public` is exposed through the Data API. The `private` schema (helper/trigger functions)
+# must NEVER be added here.
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.migrations]
+enabled = true
+
+[db.seed]
+enabled = true
+# Only reference data (departments, sessions) is seeded automatically.
+# seed/02_dev_project_data.sql is manual because it needs real Auth users (see docs/DATABASE_HANDOFF.md).
+sql_paths = ["./seed/01_dev_reference_data.sql"]
+
+[storage]
+enabled = true
+# Global cap; per-bucket limits (25 MB / 50 MB / 2 MB) are set by migration 026.
+file_size_limit = "50MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/**"]
+enable_signup = true
+# Matches the frontend register rule (>= 8 chars with a letter and a number). Hosted projects: set the same in
+# Dashboard > Authentication > Policies (config.toml only affects the local stack).
+minimum_password_length = 8
+password_requirements = "letters_digits"
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
