@@ -7,11 +7,11 @@ import { cn } from "@/lib/utils";
 
 const VARIANTS = {
   primary:
-    "text-white bg-gradient-to-r from-electric to-[#9333ea] shadow-[0_8px_28px_-8px_rgb(124_58_237/0.75)] hover:shadow-[0_10px_36px_-6px_rgb(34_211_238/0.5)] hover:brightness-110 border border-white/10",
+    "text-[var(--pv-btn-text)] [background:var(--pv-btn-grad)] shadow-[0_8px_26px_-8px_rgb(181_139_97/0.72)] hover:shadow-[0_10px_32px_-6px_rgb(214_166_107/0.55)] hover:brightness-105 border border-glow/25",
   secondary: "surface text-frost hover:border-line-strong hover:bg-raised/70",
-  ghost: "text-mist hover:text-frost hover:bg-electric/10 border border-transparent",
-  danger: "text-white bg-danger/90 hover:bg-danger border border-white/10 shadow-[0_8px_24px_-10px_rgb(251_113_133/0.7)]",
-  outline: "border border-line-strong text-frost hover:bg-electric/10 hover:border-glow/60",
+  ghost: "text-mist hover:text-frost hover:bg-electric/12 border border-transparent",
+  danger: "text-white bg-danger/90 hover:bg-danger border border-white/10 shadow-[0_8px_24px_-10px_rgb(224_108_101/0.65)]",
+  outline: "border border-line-strong text-frost hover:bg-electric/12 hover:border-glow/65",
 };
 
 const SIZES = {

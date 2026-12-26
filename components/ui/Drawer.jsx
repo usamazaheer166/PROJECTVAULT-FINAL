@@ -50,7 +50,7 @@ export function Drawer({ open, onClose, title, description, side = "right", size
     <AnimatePresence>
       {open && (
         <div className="fixed inset-0 z-[80]">
-          <motion.div variants={modalBackdrop} initial="hidden" animate="visible" exit="exit" className="absolute inset-0 bg-[#050814]/75 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+          <motion.div variants={modalBackdrop} initial="hidden" animate="visible" exit="exit" className="absolute inset-0 bg-[#120E0B]/75 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
           <motion.aside
             ref={panelRef}
             role="dialog"

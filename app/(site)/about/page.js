@@ -74,7 +74,7 @@ export default function AboutPage() {
       <Section className="border-t border-line">
         <SectionHeading
           kicker="Interface showcase"
-          title="Crafted in Midnight Indigo dark and Ice White light themes"
+          title="Crafted in Sandstone Dark and Warm Cream Light themes"
           text="Every portal is responsive across desktop, tablet, and mobile viewports, powered by Next.js App Router and optimized with next/image."
         />
         <div className="grid gap-6 lg:grid-cols-2">
@@ -82,25 +82,25 @@ export default function AboutPage() {
             <div className="surface overflow-hidden rounded-2xl p-2">
               <Image
                 src="/screenshots/landing-dark.png"
-                alt="ProjectVault Midnight Indigo dark theme landing page"
+                alt="ProjectVault Sandstone dark theme landing page"
                 width={1440}
                 height={900}
                 className="h-auto w-full rounded-xl border border-line"
                 priority
               />
-              <p className="px-3 py-2.5 text-xs text-mist">Midnight Indigo + Electric Violet default dark theme</p>
+              <p className="px-3 py-2.5 text-xs text-mist">Sandstone Dark — Charcoal, Coffee &amp; Champagne Gold</p>
             </div>
           </Reveal>
           <Reveal delay={0.08}>
             <div className="surface overflow-hidden rounded-2xl p-2">
               <Image
                 src="/screenshots/landing-light.png"
-                alt="ProjectVault Ice White light theme landing page"
+                alt="ProjectVault Sandstone light theme landing page"
                 width={1440}
                 height={900}
                 className="h-auto w-full rounded-xl border border-line"
               />
-              <p className="px-3 py-2.5 text-xs text-mist">Matching Ice White light theme with high-contrast typography</p>
+              <p className="px-3 py-2.5 text-xs text-mist">Sandstone Light — Warm Cream, Beige &amp; Coffee Brown</p>
             </div>
           </Reveal>
         </div>

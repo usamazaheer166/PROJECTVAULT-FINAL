@@ -128,7 +128,7 @@ export function RolesSection() {
             <TiltCard className="flex h-full flex-col p-6">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-electric via-[#9333ea] to-aqua text-white shadow-[0_0_22px_-4px_rgb(124_58_237/0.85)]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#D6A66B] via-[#B58B61] to-[#7E5735] text-[#211C18] shadow-[0_8px_22px_-4px_rgb(181_139_97/0.65)]">
                     <Icon name={r.icon} className="h-5 w-5" />
                   </span>
                   <h3 className="text-lg font-semibold">{r.name}</h3>
@@ -167,7 +167,7 @@ export function WorkflowPreview() {
         <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 0.08} className="relative">
-              <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl border border-glow/40 bg-panel text-glow shadow-[0_0_24px_-6px_rgb(124_58_237/0.7)]">
+              <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl border border-glow/40 bg-panel text-glow shadow-[0_0_24px_-6px_rgb(214_166_107/0.60)]">
                 <Icon name={s.icon} className="h-5 w-5" />
               </span>
               <p className="mt-4 text-xs font-semibold text-aqua">Step {s.n} · {s.actor}</p>

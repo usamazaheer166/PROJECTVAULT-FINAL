@@ -4,7 +4,7 @@ import { forwardRef } from "react";
 import { cn } from "@/lib/utils";
 
 const BASE_CONTROL =
-  "w-full rounded-xl border border-line bg-deep/75 px-3.5 text-sm text-frost placeholder:text-mist/55 transition-[border-color,box-shadow,background-color] duration-200 focus:outline-none focus:border-glow/75 focus:bg-deep focus:shadow-[0_0_0_4px_rgb(124_58_237/0.18)]";
+  "w-full rounded-xl border border-line bg-deep/75 px-3.5 text-sm text-frost placeholder:text-mist/55 transition-[border-color,box-shadow,background-color] duration-200 focus:outline-none focus:border-glow/75 focus:bg-deep focus:shadow-[0_0_0_4px_rgb(214_166_107/0.20)]";
 
 export const Input = forwardRef(function Input({ className, ...props }, ref) {
   return <input ref={ref} className={cn(BASE_CONTROL, "h-11", className)} {...props} />;

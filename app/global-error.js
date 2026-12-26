@@ -4,11 +4,11 @@
 export default function GlobalError({ reset }) {
   return (
     <html lang="en">
-      <body style={{ margin: 0, minHeight: "100vh", display: "grid", placeItems: "center", background: "#0a1226", color: "#e6ecff", fontFamily: "system-ui, sans-serif", textAlign: "center", padding: "1.5rem" }}>
+      <body style={{ margin: 0, minHeight: "100vh", display: "grid", placeItems: "center", background: "#211C18", color: "#F7F2EA", fontFamily: "system-ui, sans-serif", textAlign: "center", padding: "1.5rem" }}>
         <main role="alert">
           <h1 style={{ fontSize: "1.5rem", margin: 0 }}>ProjectVault hit an unexpected error</h1>
-          <p style={{ opacity: 0.75 }}>Please try again. If the problem continues, reload the page.</p>
-          <button type="button" onClick={reset} style={{ marginTop: "1rem", padding: "0.6rem 1.2rem", borderRadius: 10, border: "1px solid #3b5bdb", background: "#3b5bdb", color: "#fff", fontWeight: 600, cursor: "pointer" }}>
+          <p style={{ opacity: 0.78 }}>Please try again. If the problem continues, reload the page.</p>
+          <button type="button" onClick={reset} style={{ marginTop: "1rem", padding: "0.6rem 1.2rem", borderRadius: 10, border: "1px solid #D6A66B", background: "#B58B61", color: "#211C18", fontWeight: 700, cursor: "pointer" }}>
             Try again
           </button>
         </main>

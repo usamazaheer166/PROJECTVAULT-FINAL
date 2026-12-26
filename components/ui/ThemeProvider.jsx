@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
+import { motion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 import { Toaster } from "sonner";
 import { cn } from "@/lib/utils";
@@ -63,8 +64,8 @@ export function ThemeProvider({ children }) {
         toastOptions={{
           style:
             theme === "light"
-              ? { background: "#FFFFFF", border: "1px solid rgba(124,58,237,0.22)", color: "#0B1020" }
-              : { background: "#141F38", border: "1px solid rgba(167,139,250,0.3)", color: "#F4F6FB" },
+              ? { background: "#FAF7F2", border: "1px solid rgba(181,139,97,0.35)", color: "#332C27" }
+              : { background: "#28221D", border: "1px solid rgba(214,166,107,0.34)", color: "#F7F2EA" },
         }}
       />
     </ThemeCtx.Provider>
@@ -75,6 +76,7 @@ export function useTheme() {
   return useContext(ThemeCtx);
 }
 
+/** Animated Sandstone pill theme toggle (Dark Charcoal + Champagne Gold <-> Light Warm Cream + Coffee). */
 export function ThemeToggle({ className }) {
   const { theme, toggleTheme } = useTheme();
   const isLight = theme === "light";
@@ -82,14 +84,25 @@ export function ThemeToggle({ className }) {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={isLight ? "Switch to Midnight Indigo dark theme" : "Switch to Ice White light theme"}
+      aria-label={isLight ? "Switch to Sandstone dark theme" : "Switch to Sandstone light theme"}
       title={isLight ? "Switch to dark theme" : "Switch to light theme"}
       className={cn(
-        "inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-deep/60 text-mist transition-colors hover:border-line-strong hover:text-frost cursor-pointer",
+        "relative inline-flex h-10 w-[72px] shrink-0 items-center justify-between rounded-full border border-line-strong bg-deep/80 p-1 text-mist transition-colors hover:border-glow/60 cursor-pointer",
         className
       )}
     >
-      {isLight ? <Moon className="h-4 w-4 text-electric" aria-hidden="true" /> : <Sun className="h-4 w-4 text-aqua" aria-hidden="true" />}
+      <motion.span
+        aria-hidden="true"
+        className="absolute left-1 top-1 h-8 w-8 rounded-full bg-gradient-to-br from-[#B58B61] to-[#D6A66B] shadow-[0_4px_14px_-2px_rgb(181_139_97/0.7)]"
+        animate={{ x: isLight ? 30 : 0 }}
+        transition={{ type: "spring", stiffness: 420, damping: 30 }}
+      />
+      <span className="relative z-10 flex h-8 w-8 items-center justify-center">
+        <Moon className={cn("h-3.5 w-3.5 transition-colors", !isLight ? "text-[#211C18]" : "text-mist")} aria-hidden="true" />
+      </span>
+      <span className="relative z-10 flex h-8 w-8 items-center justify-center">
+        <Sun className={cn("h-3.5 w-3.5 transition-colors", isLight ? "text-[#211C18]" : "text-mist")} aria-hidden="true" />
+      </span>
     </button>
   );
 }

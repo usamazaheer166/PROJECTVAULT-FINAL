@@ -70,7 +70,7 @@ export function DashboardPreview() {
         <p className="text-xs text-mist">Illustrative product preview using fictional sample data. Authenticated portals load real Supabase data.</p>
       </div>
 
-      <div className="relative rounded-[22px] border border-line-strong bg-gradient-to-b from-raised/70 to-deep/90 p-2 shadow-[0_40px_120px_-30px_rgb(124_58_237/0.5)]">
+      <div className="relative rounded-[22px] border border-line-strong bg-gradient-to-b from-raised/70 to-deep/90 p-2 shadow-[0_40px_120px_-30px_rgb(181_139_97/0.42)]">
         <div className="flex items-center gap-1.5 px-3 py-2" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
           <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
@@ -79,7 +79,7 @@ export function DashboardPreview() {
         </div>
         <div className="flex overflow-hidden rounded-2xl bg-board">
           <aside className="sidebar-dark hidden w-48 shrink-0 border-r p-3 md:block" aria-hidden="true">
-            <div className="mb-5 flex items-center gap-2 px-1 pt-1 text-[#F4F6FB]">
+            <div className="mb-5 flex items-center gap-2 px-1 pt-1 text-[var(--pv-sb-text)]">
               <LogoMark className="h-7 w-7" />
               <span className="font-display text-sm font-semibold">ProjectVault</span>
             </div>
@@ -87,7 +87,7 @@ export function DashboardPreview() {
               {data.nav.map((label, i) => {
                 const I = NAV_ICONS[i] || FileUp;
                 return (
-                  <li key={label} className={cn("flex items-center gap-2 rounded-lg px-2 py-2 text-xs", i === 0 ? "bg-[#7C3AED]/30 text-white ring-1 ring-inset ring-[#A78BFA]/35" : "text-[#94A3B8]")}>
+                  <li key={label} className={cn("flex items-center gap-2 rounded-lg px-2 py-2 text-xs", i === 0 ? "[background:var(--pv-sb-active-bg)] text-[var(--pv-sb-active-text)] ring-1 ring-inset ring-[var(--pv-sb-active-border)]" : "text-[var(--pv-sb-muted)]")}>
                     <I className="h-3.5 w-3.5" />
                     {label}
                   </li>

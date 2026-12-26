@@ -7,8 +7,8 @@
 
 <br />
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-projectvault--final.vercel.app-7C3AED?style=for-the-badge&logo=vercel&logoColor=white)](https://projectvault-final.vercel.app)
-[![Next.js](https://img.shields.io/badge/Next.js-16_App_Router-0B1020?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-projectvault--final.vercel.app-B58B61?style=for-the-badge&logo=vercel&logoColor=211C18)](https://projectvault-final.vercel.app)
+[![Next.js](https://img.shields.io/badge/Next.js-16_App_Router-211C18?style=for-the-badge&logo=next.js&logoColor=D6A66B)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-22D3EE?style=for-the-badge&logo=react&logoColor=0B1020)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=0B1020)](https://tailwindcss.com/)
 [![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL_+_RLS_+_Storage-3ECF8E?style=for-the-badge&logo=supabase&logoColor=0B1020)](https://supabase.com/)
@@ -24,12 +24,12 @@
 
 ## Visual Showcase
 
-Built with the **Midnight Indigo + Electric Violet** design system (`#0B1020` / `#111A2E` / `#7C3AED` / `#22D3EE`) paired with a matching **Ice White Light Theme** (`#F4F6FB`), persistent dark slate dashboard navigation, Framer Motion transitions, and full responsiveness across **360px mobile**, **768px tablet**, and **1440px desktop**.
+Built with the **Sandstone Edition** design system — **Dark Mode** (`#211C18` Charcoal + `#332C27` Coffee + `#D6A66B` / `#B58B61` Champagne Gold) paired with **Light Mode** (`#FAF7F2` Warm Cream + `#E9DFD2` Beige + `#332C27` Coffee Brown), animated pill theme switcher in the navbar, Framer Motion transitions, and full responsiveness across **360px mobile**, **768px tablet**, and **1440px desktop**.
 
-### Landing Page — Midnight Indigo Dark Mode
+### Landing Page — Sandstone Dark Mode (Charcoal + Coffee + Champagne Gold)
 ![ProjectVault Landing Page — Dark Mode](public/screenshots/landing-dark.png)
 
-### Landing Page — Ice White Light Mode
+### Landing Page — Sandstone Light Mode (Warm Cream + Beige + Coffee Brown)
 ![ProjectVault Landing Page — Light Mode](public/screenshots/landing-light.png)
 
 ### Core Modules & Authentication Portal

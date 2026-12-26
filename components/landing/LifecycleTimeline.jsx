@@ -23,14 +23,14 @@ export function LifecycleTimeline() {
   return (
     <div ref={ref} className="relative mx-auto max-w-4xl">
       <div aria-hidden="true" className="absolute bottom-0 left-6 top-0 w-px bg-line md:left-1/2" />
-      <motion.div aria-hidden="true" style={{ scaleY: reduce ? 1 : scaleY }} className="absolute bottom-0 left-6 top-0 w-px origin-top bg-gradient-to-b from-electric via-glow to-aqua shadow-[0_0_12px_#7C3AED] md:left-1/2" />
+      <motion.div aria-hidden="true" style={{ scaleY: reduce ? 1 : scaleY }} className="absolute bottom-0 left-6 top-0 w-px origin-top bg-gradient-to-b from-electric via-glow to-aqua shadow-[0_0_12px_#D6A66B] md:left-1/2" />
       <ol className="space-y-10">
         {LIFECYCLE.map((step, i) => {
           const right = i % 2 === 1;
           return (
             <li key={step.title} className="relative grid grid-cols-[48px_minmax(0,1fr)] gap-5 md:grid-cols-[1fr_48px_1fr] md:gap-8">
               <div className={cn("hidden md:block", right ? "md:order-1" : "md:order-3")} />
-              <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl border border-glow/40 bg-panel text-glow shadow-[0_0_24px_-6px_rgb(124_58_237/0.75)] md:order-2">
+              <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl border border-glow/40 bg-panel text-glow shadow-[0_0_24px_-6px_rgb(214_166_107/0.60)] md:order-2">
                 <Icon name={step.icon} className="h-5 w-5" />
               </span>
               <Reveal className={cn(right ? "md:order-3" : "md:order-1 md:text-right")} y={14}>

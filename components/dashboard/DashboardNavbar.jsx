@@ -121,7 +121,7 @@ export function DashboardNavbar({ role, user, onOpenMenu }) {
           >
             <Bell className="h-4 w-4" />
             {unread > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-electric px-1 text-[10px] font-bold text-white shadow-[0_0_10px_rgb(124_58_237/0.8)]">
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-electric px-1 text-[10px] font-bold text-[var(--pv-btn-text)] shadow-[0_0_10px_rgb(214_166_107/0.75)]">
                 {unread > 99 ? "99+" : unread}
               </span>
             )}

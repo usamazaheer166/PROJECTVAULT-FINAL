@@ -1,6 +1,6 @@
 import { cn, initials } from "@/lib/utils";
 
-const HUES = ["from-electric to-aqua", "from-[#2a5bd7] to-glow", "from-[#1b6fd1] to-[#5fd4f7]", "from-[#3a4fd0] to-electric"];
+const HUES = ["from-[#B58B61] to-[#D6A66B]", "from-[#7E5735] to-[#B58B61]", "from-[#5A4232] to-[#C89B6B]", "from-[#8C633E] to-[#E4BE8A]"];
 
 export function Avatar({ name = "", size = "md", className }) {
   const hue = HUES[name.length % HUES.length];

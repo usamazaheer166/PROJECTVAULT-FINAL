@@ -21,7 +21,7 @@ export default function FeaturesPage() {
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} delay={(i % 2) * 0.08}>
               <TiltCard as="article" className="flex h-full flex-col gap-5 p-6 sm:flex-row sm:p-7" max={4}>
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-electric via-[#9333ea] to-aqua text-white shadow-[0_0_28px_-6px_rgb(124_58_237/0.85)]">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#D6A66B] via-[#B58B61] to-[#7E5735] text-[#211C18] shadow-[0_10px_26px_-6px_rgb(181_139_97/0.65)]">
                   <Icon name={f.icon} className="h-6 w-6" />
                 </span>
                 <div>

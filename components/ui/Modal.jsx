@@ -51,7 +51,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
     <AnimatePresence>
       {open && (
         <motion.div className="fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center sm:p-6" initial="hidden" animate="visible" exit="exit">
-          <motion.div variants={modalBackdrop} className="absolute inset-0 bg-[#050814]/75 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+          <motion.div variants={modalBackdrop} className="absolute inset-0 bg-[#120E0B]/75 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
           <motion.div
             ref={panelRef}
             variants={modalPanel}

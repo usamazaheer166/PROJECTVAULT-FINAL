@@ -34,7 +34,7 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-mist/85 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>© {new Date().getUTCFullYear()} ProjectVault. University Final Year Project Management Platform.</p>
-          <p>Midnight Indigo Edition · Role-secured with Supabase Row Level Security</p>
+          <p>Sandstone Edition · Role-secured with Supabase Row Level Security</p>
         </div>
       </div>
     </footer>

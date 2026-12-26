@@ -24,7 +24,7 @@ export function ProgressBar({ value = 0, label, showValue = true, size = "md", c
         className={cn("overflow-hidden rounded-full bg-frost/[0.08]", size === "sm" ? "h-1.5" : "h-2")}
       >
         <motion.div
-          className="h-full rounded-full bg-gradient-to-r from-electric via-glow to-aqua shadow-[0_0_12px_rgb(124_58_237/0.55)]"
+          className="h-full rounded-full bg-gradient-to-r from-electric via-glow to-aqua shadow-[0_0_12px_rgb(214_166_107/0.55)]"
           initial={reduce ? false : { width: 0 }}
           whileInView={{ width: `${pct}%` }}
           viewport={{ once: true }}

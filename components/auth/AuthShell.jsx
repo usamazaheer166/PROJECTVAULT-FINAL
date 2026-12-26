@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CircleCheck } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
+import { ThemeToggle } from "@/components/ui/ThemeProvider";
 import { AmbientBackground } from "@/components/effects/AmbientBackground";
 import { CursorGlow } from "@/components/effects/CursorGlow";
 
@@ -29,7 +30,10 @@ export function AuthShell({ children }) {
       <main id="main" className="relative flex flex-col px-4 py-8 sm:px-8">
         <div className="flex items-center justify-between lg:justify-end">
           <span className="lg:hidden"><Logo /></span>
-          <Link href="/" className="text-sm text-mist hover:text-frost">Back to site</Link>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <Link href="/" className="text-sm text-mist hover:text-frost">Back to site</Link>
+          </div>
         </div>
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10">{children}</div>
       </main>

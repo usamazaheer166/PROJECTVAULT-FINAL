@@ -46,12 +46,12 @@ export default function AdminDashboard() {
             centerValue={projects.length}
             centerLabel="projects"
             segments={[
-              { label: "In progress", value: c.in_progress || 0, color: "#7C3AED" },
-              { label: "Approved", value: c.approved || 0, color: "#A78BFA" },
-              { label: "Completed", value: c.completed || 0, color: "#22D3EE" },
-              { label: "Pending or revising", value: (c.pending || 0) + (c.changes_requested || 0), color: "#F5B544" },
-              { label: "Draft or cancelled", value: (c.draft || 0) + (c.cancelled || 0), color: "#64748B" },
-              { label: "Rejected", value: c.rejected || 0, color: "#FB7185" },
+              { label: "In progress", value: c.in_progress || 0, color: "#D6A66B" },
+              { label: "Approved", value: c.approved || 0, color: "#B58B61" },
+              { label: "Completed", value: c.completed || 0, color: "#8C633E" },
+              { label: "Pending or revising", value: (c.pending || 0) + (c.changes_requested || 0), color: "#EAB354" },
+              { label: "Draft or cancelled", value: (c.draft || 0) + (c.cancelled || 0), color: "#8B7E74" },
+              { label: "Rejected", value: c.rejected || 0, color: "#E06C65" },
             ]}
           />
         </AnalyticsCard>

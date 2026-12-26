@@ -26,7 +26,7 @@ function smoothPath(points) {
   return d;
 }
 
-const SERIES_COLORS = ["#7C3AED", "#22D3EE", "#A78BFA"];
+const SERIES_COLORS = ["#D6A66B", "#B58B61", "#8C633E"];
 
 export function AreaChart({ labels, series, height = 240, max, className, ariaLabel }) {
   const uid = useId().replace(/:/g, "");
@@ -55,7 +55,7 @@ export function AreaChart({ labels, series, height = 240, max, className, ariaLa
         </defs>
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} stroke="rgb(167 139 250 / 0.14)" strokeDasharray="3 5" />
+            <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} stroke="rgb(214 166 107 / 0.16)" strokeDasharray="3 5" />
             <text x={pad.l - 8} y={y(t) + 4} textAnchor="end" className="fill-mist text-[11px]">{t}</text>
           </g>
         ))}
@@ -76,7 +76,7 @@ export function AreaChart({ labels, series, height = 240, max, className, ariaLa
         })}
         {hover !== null && (
           <g>
-            <line x1={x(hover)} x2={x(hover)} y1={pad.t} y2={H - pad.b} stroke="rgb(167 139 250 / 0.45)" />
+            <line x1={x(hover)} x2={x(hover)} y1={pad.t} y2={H - pad.b} stroke="rgb(214 166 107 / 0.48)" />
             {series.map((s, si) => (
               <circle key={si} cx={x(hover)} cy={y(s.data[hover])} r="4.5" fill="var(--color-night)" stroke={s.color || SERIES_COLORS[si]} strokeWidth="2.5" />
             ))}
@@ -112,7 +112,7 @@ export function BarChart({ labels, data, height = 200, className, ariaLabel, suf
           <span className="text-[11px] font-semibold tabular-nums text-frost opacity-0 transition-opacity group-hover:opacity-100">{v}{suffix}</span>
           <div className="relative flex w-full max-w-8 flex-1 items-end overflow-hidden rounded-full bg-frost/[0.06]">
             <motion.div
-              className="w-full rounded-full bg-gradient-to-t from-electric via-glow to-aqua shadow-[0_0_14px_rgb(124_58_237/0.45)]"
+              className="w-full rounded-full bg-gradient-to-t from-electric via-glow to-aqua shadow-[0_0_14px_rgb(214_166_107/0.45)]"
               initial={reduce ? false : { height: 0 }}
               whileInView={{ height: `${(v / top) * 100}%` }}
               style={reduce ? { height: `${(v / top) * 100}%` } : undefined}
@@ -137,7 +137,7 @@ export function DonutChart({ segments, size = 180, thickness = 18, centerLabel, 
     <div className={cn("flex flex-col items-center gap-5 sm:flex-row sm:items-center xl:flex-col 2xl:flex-row", className)}>
       <div className="relative shrink-0" style={{ width: size, height: size }}>
         <svg viewBox={`0 0 ${size} ${size}`} className="h-full w-full -rotate-90" role="img" aria-label={segments.map((s) => `${s.label}: ${s.value}`).join(", ")}>
-          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(167 139 250 / 0.12)" strokeWidth={thickness} />
+          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(214 166 107 / 0.14)" strokeWidth={thickness} />
           {segments.map((s, i) => {
             const len = (s.value / total) * c;
             return (
@@ -190,12 +190,12 @@ export function RadialGauge({ value, label, sublabel, size = 200 }) {
       <svg viewBox={`0 0 ${size} ${size / 2 + 10}`} className="w-full" role="img" aria-label={`${label}: ${value}%`}>
         <defs>
           <linearGradient id="gauge-grad" x1="0" x2="1">
-            <stop offset="0%" stopColor="#7C3AED" />
-            <stop offset="55%" stopColor="#A78BFA" />
-            <stop offset="100%" stopColor="#22D3EE" />
+            <stop offset="0%" stopColor="#8C633E" />
+            <stop offset="55%" stopColor="#B58B61" />
+            <stop offset="100%" stopColor="#D6A66B" />
           </linearGradient>
         </defs>
-        <path d={`M 14 ${size / 2} A ${r} ${r} 0 0 1 ${size - 14} ${size / 2}`} fill="none" stroke="rgb(167 139 250 / 0.14)" strokeWidth="12" strokeLinecap="round" />
+        <path d={`M 14 ${size / 2} A ${r} ${r} 0 0 1 ${size - 14} ${size / 2}`} fill="none" stroke="rgb(214 166 107 / 0.16)" strokeWidth="12" strokeLinecap="round" />
         <motion.path
           d={`M 14 ${size / 2} A ${r} ${r} 0 0 1 ${size - 14} ${size / 2}`}
           fill="none"
@@ -205,7 +205,7 @@ export function RadialGauge({ value, label, sublabel, size = 200 }) {
           strokeDasharray={half}
           initial={reduce ? false : { strokeDashoffset: half }}
           whileInView={{ strokeDashoffset: half * (1 - value / 100) }}
-          style={reduce ? { strokeDashoffset: half * (1 - value / 100) } : { filter: "drop-shadow(0 0 8px rgb(124 58 237 / 0.55))" }}
+          style={reduce ? { strokeDashoffset: half * (1 - value / 100) } : { filter: "drop-shadow(0 0 8px rgb(214 166 107 / 0.55))" }}
           viewport={{ once: true }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         />

@@ -16,7 +16,7 @@ export function SearchBar({ value, onChange, placeholder = "Search…", classNam
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={label}
-        className="h-11 w-full rounded-xl border border-line bg-deep/75 pl-10 pr-9 text-sm text-frost placeholder:text-mist/60 focus:border-glow/75 focus:outline-none focus:shadow-[0_0_0_4px_rgb(124_58_237/0.18)] [&::-webkit-search-cancel-button]:hidden"
+        className="h-11 w-full rounded-xl border border-line bg-deep/75 pl-10 pr-9 text-sm text-frost placeholder:text-mist/60 focus:border-glow/75 focus:outline-none focus:shadow-[0_0_0_4px_rgb(214_166_107/0.20)] [&::-webkit-search-cancel-button]:hidden"
       />
       {value && (
         <button type="button" onClick={() => onChange("")} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-mist hover:text-frost" aria-label="Clear search">
@@ -113,10 +113,10 @@ export function Tabs({ tabs, value, onChange, className, layoutId = "tabs" }) {
             role="tab"
             aria-selected={active}
             onClick={() => onChange(tab.value)}
-            className={cn("relative flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition-colors", active ? "text-white" : "text-mist hover:text-frost")}
+            className={cn("relative flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition-colors", active ? "text-[var(--pv-btn-text)]" : "text-mist hover:text-frost")}
           >
             {active && (
-              <motion.span layoutId={layoutId} className="absolute inset-0 rounded-lg bg-gradient-to-r from-electric to-[#9333ea] shadow-[0_6px_18px_-6px_rgb(124_58_237/0.8)]" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
+              <motion.span layoutId={layoutId} className="absolute inset-0 rounded-lg [background:var(--pv-btn-grad)] shadow-[0_6px_18px_-6px_rgb(181_139_97/0.75)]" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
             )}
             <span className="relative z-10 inline-flex items-center gap-1.5">
               {tab.icon}
