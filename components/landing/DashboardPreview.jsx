@@ -70,7 +70,7 @@ export function DashboardPreview() {
         <p className="text-xs text-mist">Illustrative product preview using fictional sample data. Authenticated portals load real Supabase data.</p>
       </div>
 
-      <div className="relative rounded-[22px] border border-line-strong bg-gradient-to-b from-raised/70 to-deep/90 p-2 shadow-[0_40px_120px_-30px_rgb(181_139_97/0.42)]">
+      <div className="relative rounded-[22px] border border-line-strong bg-gradient-to-b from-raised/70 to-deep/90 p-2 shadow-[0_40px_120px_-30px_rgb(14_116_144/0.48)]">
         <div className="flex items-center gap-1.5 px-3 py-2" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
           <span className="h-2.5 w-2.5 rounded-full bg-white/15" />

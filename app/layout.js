@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { ClickRipple } from "@/components/effects/ClickRipple";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import "./globals.css";
@@ -12,14 +13,17 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#211C18",
+  themeColor: "#061F27",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const cookieStore = await cookies();
+  const initialTheme = cookieStore.get("pv_theme")?.value === "light" ? "light" : "dark";
+
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme={initialTheme} suppressHydrationWarning>
       <body className="min-h-screen bg-night text-frost antialiased">
-        <ThemeProvider>
+        <ThemeProvider initialTheme={initialTheme}>
           {children}
           <ClickRipple />
         </ThemeProvider>

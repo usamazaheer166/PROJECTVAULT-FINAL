@@ -67,7 +67,7 @@ export function CursorGlow({ className, size = 520 }) {
       aria-hidden="true"
       className={cn("pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-500", className)}
       style={{
-        background: `radial-gradient(${size}px circle at var(--gx, 50%) var(--gy, 50%), rgb(214 166 107 / 0.16), rgb(181 139 97 / 0.08) 38%, transparent 68%)`,
+        background: `radial-gradient(${size}px circle at var(--gx, 50%) var(--gy, 50%), rgb(34 211 197 / 0.15), rgb(14 116 144 / 0.10) 38%, transparent 68%)`,
       }}
     />
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bell, Check, CheckCheck, ChevronDown, ChevronRight, LogOut, Menu, Search, User } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
@@ -14,6 +14,7 @@ import { api } from "@/lib/api-client/client";
 import { useWorkspaceState } from "@/components/workspace/WorkspaceProvider";
 import { SignOutButton } from "@/components/auth/SignOutButton";
 import { ProfileDialog } from "@/components/auth/ProfileDialog";
+import { CommandPalette } from "@/components/dashboard/CommandPalette";
 import { dropdown } from "@/lib/animations";
 import { cn, formatDate, titleCase } from "@/lib/utils";
 
@@ -45,25 +46,27 @@ function buildCrumbs(pathname, role) {
 
 export function DashboardNavbar({ role, user, onOpenMenu }) {
   const pathname = usePathname();
-  const router = useRouter();
   const [profileDialog, setProfileDialog] = useState(false);
   const [notifDrawer, setNotifDrawer] = useState(false);
   const [notifTab, setNotifTab] = useState("all");
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const ws = useWorkspaceState();
   const notifications = ws?.dataset?.getNotifications() || [];
   const unread = notifications.filter((n) => !n.read).length;
   const crumbs = buildCrumbs(pathname, role);
   const [notifOpen, setNotifOpen, notifRef] = usePopover();
   const [profileOpen, setProfileOpen, profileRef] = usePopover();
-  const [query, setQuery] = useState("");
 
-  const onSearch = (e) => {
-    e.preventDefault();
-    const q = query.trim();
-    if (!q) return;
-    const projectsHref = DASHBOARD_NAV[role].find((i) => i.href.endsWith("/projects"))?.href;
-    if (projectsHref) router.push(`${projectsHref}?q=${encodeURIComponent(q)}`);
-  };
+  useEffect(() => {
+    const onShortcut = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((v) => !v);
+      }
+    };
+    document.addEventListener("keydown", onShortcut);
+    return () => document.removeEventListener("keydown", onShortcut);
+  }, []);
 
   const markOneRead = (n) => {
     if (n.read) return;
@@ -97,16 +100,16 @@ export function DashboardNavbar({ role, user, onOpenMenu }) {
           <p className="truncate font-display text-[15px] font-semibold">{crumbs[crumbs.length - 1]}</p>
         </div>
 
-        <form onSubmit={onSearch} className="relative hidden md:block" role="search">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mist" aria-hidden="true" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={role === "admin" ? "Search projects" : "Search your projects"}
-            aria-label="Search projects"
-            className="h-10 w-56 rounded-xl border border-line bg-deep/75 pl-9 pr-3 text-sm text-frost placeholder:text-mist/60 focus:w-72 focus:border-glow/75 focus:outline-none transition-[width,border-color] duration-300 xl:w-64"
-          />
-        </form>
+        <button
+          type="button"
+          onClick={() => setPaletteOpen(true)}
+          aria-label="Open quick search (Ctrl+K)"
+          className="hidden h-10 w-56 items-center gap-2 rounded-xl border border-line bg-deep/75 px-3 text-sm text-mist transition-colors hover:border-line-strong hover:text-frost md:inline-flex xl:w-64 cursor-pointer"
+        >
+          <Search className="h-4 w-4 shrink-0 text-glow" aria-hidden="true" />
+          <span className="flex-1 truncate text-left">{role === "admin" ? "Quick search..." : "Search workspace..."}</span>
+          <kbd className="rounded-md border border-line bg-panel/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-mist">Ctrl K</kbd>
+        </button>
 
         <ThemeToggle />
 
@@ -121,7 +124,7 @@ export function DashboardNavbar({ role, user, onOpenMenu }) {
           >
             <Bell className="h-4 w-4" />
             {unread > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-electric px-1 text-[10px] font-bold text-[var(--pv-btn-text)] shadow-[0_0_10px_rgb(214_166_107/0.75)]">
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-electric px-1 text-[10px] font-bold text-[var(--pv-btn-text)] shadow-[0_0_10px_rgb(34_211_197/0.75)]">
                 {unread > 99 ? "99+" : unread}
               </span>
             )}
@@ -208,6 +211,7 @@ export function DashboardNavbar({ role, user, onOpenMenu }) {
       </div>
 
       <ProfileDialog key={user?.id} open={profileDialog} onClose={() => setProfileDialog(false)} user={user} />
+      <CommandPalette role={role} open={paletteOpen} onClose={() => setPaletteOpen(false)} />
 
       <Drawer
         open={notifDrawer}

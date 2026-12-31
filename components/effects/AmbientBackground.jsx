@@ -18,7 +18,7 @@ export function AmbientBackground({ className, grid = true, particles = true, in
   const strong = intensity === "strong";
   return (
     <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgb(214_166_107/0.24),transparent_62%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgb(34_211_197/0.22),transparent_62%)]" />
       <div
         className={cn(
           "animate-orb absolute -left-[10%] top-[8%] h-[42rem] w-[42rem] rounded-full blur-3xl",
@@ -38,7 +38,7 @@ export function AmbientBackground({ className, grid = true, particles = true, in
           {PARTICLES.map((p, i) => (
             <span
               key={i}
-              className="animate-particle absolute rounded-full bg-glow/75 shadow-[0_0_8px_rgb(214_166_107/0.75)]"
+              className="animate-particle absolute rounded-full bg-glow/75 shadow-[0_0_8px_rgb(34_211_197/0.75)]"
               style={{
                 left: `${p.left}%`,
                 top: `${p.top}%`,

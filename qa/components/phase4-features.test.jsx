@@ -140,12 +140,12 @@ describe("Phase 4 workflow upgrades: team rename, milestone edit/delete, proposa
     await waitFor(() => expect(api.post).toHaveBeenCalledWith("/projects/p1/submit"));
   });
 
-  it("ThemeToggle switches data-theme between dark (Sandstone Dark) and light (Sandstone Light)", async () => {
+  it("ThemeToggle switches data-theme between dark (Deep Ocean Dark) and light (Deep Ocean Light)", async () => {
     render(<ThemeProvider><ThemeToggle /></ThemeProvider>);
-    const btn = screen.getByRole("button", { name: /switch to sandstone light theme/i });
+    const btn = screen.getByRole("button", { name: /switch to deep ocean light theme/i });
     await userEvent.click(btn);
     expect(document.documentElement.getAttribute("data-theme")).toBe("light");
-    await userEvent.click(screen.getByRole("button", { name: /switch to sandstone dark theme/i }));
+    await userEvent.click(screen.getByRole("button", { name: /switch to deep ocean dark theme/i }));
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
   });
 

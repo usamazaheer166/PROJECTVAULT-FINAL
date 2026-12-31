@@ -49,7 +49,7 @@ function SidebarContent({ role, user, onNavigate }) {
                   {active && (
                     <motion.span
                       layoutId={`sidebar-active-${role}`}
-                      className="absolute inset-0 rounded-xl border border-[var(--pv-sb-active-border)] [background:var(--pv-sb-active-bg)] shadow-[0_8px_24px_-10px_rgb(181_139_97/0.55)]"
+                      className="absolute inset-0 rounded-xl border border-[var(--pv-sb-active-border)] [background:var(--pv-sb-active-bg)] shadow-[0_8px_24px_-10px_rgb(14_116_144/0.55)]"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -57,7 +57,7 @@ function SidebarContent({ role, user, onNavigate }) {
                     className={cn(
                       "relative z-10 flex h-8 w-8 items-center justify-center rounded-lg transition-colors",
                       active
-                        ? "[background:var(--pv-sb-icon-active-bg)] text-[var(--pv-sb-icon-active-text)] shadow-[0_4px_14px_-2px_rgb(181_139_97/0.65)]"
+                        ? "[background:var(--pv-sb-icon-active-bg)] text-[var(--pv-sb-icon-active-text)] shadow-[0_4px_14px_-2px_rgb(34_211_197/0.55)]"
                         : "bg-[var(--pv-sb-icon-bg)] text-glow group-hover:bg-electric/20"
                     )}
                   >
@@ -104,7 +104,7 @@ export function DashboardSidebar({ role, user, open, onClose }) {
       <AnimatePresence>
         {open && (
           <div className="fixed inset-0 z-[60] lg:hidden">
-            <motion.div className="absolute inset-0 bg-[#120E0B]/75 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} aria-hidden="true" />
+            <motion.div className="absolute inset-0 bg-[#04141A]/75 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} aria-hidden="true" />
             <motion.aside
               role="dialog"
               aria-modal="true"

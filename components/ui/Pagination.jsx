@@ -44,7 +44,7 @@ export function Pagination({ page, pageSize, total, onPageChange, className }) {
               className={cn(
                 "inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-2 text-xs font-semibold transition-colors cursor-pointer",
                 p === page
-                  ? "[background:var(--pv-btn-grad)] text-[var(--pv-btn-text)] shadow-[0_4px_14px_-4px_rgb(181_139_97/0.75)]"
+                  ? "[background:var(--pv-btn-grad)] text-[var(--pv-btn-text)] shadow-[0_4px_14px_-4px_rgb(14_116_144/0.75)]"
                   : "border border-line text-mist hover:border-line-strong hover:text-frost"
               )}
             >

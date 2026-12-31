@@ -23,10 +23,6 @@ function getSnapshot() {
   return currentTheme;
 }
 
-function getServerSnapshot() {
-  return "dark";
-}
-
 function subscribe(cb) {
   listeners.add(cb);
   return () => listeners.delete(cb);
@@ -42,8 +38,9 @@ function applyTheme(next) {
   listeners.forEach((cb) => cb());
 }
 
-export function ThemeProvider({ children }) {
-  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+export function ThemeProvider({ children, initialTheme = "dark" }) {
+  const serverSnap = useCallback(() => (initialTheme === "light" ? "light" : "dark"), [initialTheme]);
+  const theme = useSyncExternalStore(subscribe, getSnapshot, serverSnap);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -64,8 +61,8 @@ export function ThemeProvider({ children }) {
         toastOptions={{
           style:
             theme === "light"
-              ? { background: "#FAF7F2", border: "1px solid rgba(181,139,97,0.35)", color: "#332C27" }
-              : { background: "#28221D", border: "1px solid rgba(214,166,107,0.34)", color: "#F7F2EA" },
+              ? { background: "#FFFFFF", border: "1px solid #D6E8E9", color: "#102A32" }
+              : { background: "#103541", border: "1px solid #214B55", color: "#F0FAFA" },
         }}
       />
     </ThemeCtx.Provider>
@@ -76,7 +73,7 @@ export function useTheme() {
   return useContext(ThemeCtx);
 }
 
-/** Animated Sandstone pill theme toggle (Dark Charcoal + Champagne Gold <-> Light Warm Cream + Coffee). */
+/** Animated Deep Ocean pill theme toggle (Deep Ocean Dark <-> Clean Ocean Mist Light). */
 export function ThemeToggle({ className }) {
   const { theme, toggleTheme } = useTheme();
   const isLight = theme === "light";
@@ -84,7 +81,7 @@ export function ThemeToggle({ className }) {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={isLight ? "Switch to Sandstone dark theme" : "Switch to Sandstone light theme"}
+      aria-label={isLight ? "Switch to Deep Ocean dark theme" : "Switch to Deep Ocean light theme"}
       title={isLight ? "Switch to dark theme" : "Switch to light theme"}
       className={cn(
         "relative inline-flex h-10 w-[72px] shrink-0 items-center justify-between rounded-full border border-line-strong bg-deep/80 p-1 text-mist transition-colors hover:border-glow/60 cursor-pointer",
@@ -93,15 +90,15 @@ export function ThemeToggle({ className }) {
     >
       <motion.span
         aria-hidden="true"
-        className="absolute left-1 top-1 h-8 w-8 rounded-full bg-gradient-to-br from-[#B58B61] to-[#D6A66B] shadow-[0_4px_14px_-2px_rgb(181_139_97/0.7)]"
+        className="absolute left-1 top-1 h-8 w-8 rounded-full bg-gradient-to-br from-[#0E7490] to-[#22D3C5] shadow-[0_4px_14px_-2px_rgb(34_211_197/0.6)]"
         animate={{ x: isLight ? 30 : 0 }}
         transition={{ type: "spring", stiffness: 420, damping: 30 }}
       />
       <span className="relative z-10 flex h-8 w-8 items-center justify-center">
-        <Moon className={cn("h-3.5 w-3.5 transition-colors", !isLight ? "text-[#211C18]" : "text-mist")} aria-hidden="true" />
+        <Moon className={cn("h-3.5 w-3.5 transition-colors", !isLight ? "text-[#061F27]" : "text-mist")} aria-hidden="true" />
       </span>
       <span className="relative z-10 flex h-8 w-8 items-center justify-center">
-        <Sun className={cn("h-3.5 w-3.5 transition-colors", isLight ? "text-[#211C18]" : "text-mist")} aria-hidden="true" />
+        <Sun className={cn("h-3.5 w-3.5 transition-colors", isLight ? "text-[#061F27]" : "text-mist")} aria-hidden="true" />
       </span>
     </button>
   );

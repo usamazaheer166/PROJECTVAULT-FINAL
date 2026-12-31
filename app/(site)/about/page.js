@@ -74,7 +74,7 @@ export default function AboutPage() {
       <Section className="border-t border-line">
         <SectionHeading
           kicker="Interface showcase"
-          title="Crafted in Sandstone Dark and Warm Cream Light themes"
+          title="Crafted in Deep Ocean Dark and Clean Ocean Mist Light themes"
           text="Every portal is responsive across desktop, tablet, and mobile viewports, powered by Next.js App Router and optimized with next/image."
         />
         <div className="grid gap-6 lg:grid-cols-2">
@@ -82,25 +82,25 @@ export default function AboutPage() {
             <div className="surface overflow-hidden rounded-2xl p-2">
               <Image
                 src="/screenshots/landing-dark.png"
-                alt="ProjectVault Sandstone dark theme landing page"
+                alt="ProjectVault Deep Ocean dark theme landing page"
                 width={1440}
                 height={900}
                 className="h-auto w-full rounded-xl border border-line"
                 priority
               />
-              <p className="px-3 py-2.5 text-xs text-mist">Sandstone Dark — Charcoal, Coffee &amp; Champagne Gold</p>
+              <p className="px-3 py-2.5 text-xs text-mist">Deep Ocean Dark — Deep Teal, Ocean Surfaces &amp; Aqua Accents</p>
             </div>
           </Reveal>
           <Reveal delay={0.08}>
             <div className="surface overflow-hidden rounded-2xl p-2">
               <Image
                 src="/screenshots/landing-light.png"
-                alt="ProjectVault Sandstone light theme landing page"
+                alt="ProjectVault Deep Ocean light theme landing page"
                 width={1440}
                 height={900}
                 className="h-auto w-full rounded-xl border border-line"
               />
-              <p className="px-3 py-2.5 text-xs text-mist">Sandstone Light — Warm Cream, Beige &amp; Coffee Brown</p>
+              <p className="px-3 py-2.5 text-xs text-mist">Deep Ocean Light — Ocean Mist, Pure White Cards &amp; Ocean Teal</p>
             </div>
           </Reveal>
         </div>

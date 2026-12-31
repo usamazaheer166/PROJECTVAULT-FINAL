@@ -48,7 +48,7 @@ export function StatCard({ label, value, suffix, icon: IconComp, trend, hint }) 
               <AnimatedCounter value={value} suffix={suffix} />
             </p>
           </div>
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#D6A66B] via-[#B58B61] to-[#7E5735] text-[#211C18] shadow-[0_8px_22px_-4px_rgb(181_139_97/0.65)]">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#22D3C5] via-[#0E7490] to-[#082F3A] text-[#F0FAFA] shadow-[0_8px_22px_-4px_rgb(14_116_144/0.65)]">
             <IconComp className="h-5 w-5" aria-hidden="true" />
           </span>
         </div>

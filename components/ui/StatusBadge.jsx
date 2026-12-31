@@ -1,8 +1,8 @@
 import { cn, titleCase } from "@/lib/utils";
 
-// Status semantics without green: cyan = done/approved, violet = active, amber = waiting, rose = blocked.
+// Deep Ocean semantic status tones: success = done/approved, info/teal = active, warn = waiting, danger = blocked.
 const TONES = {
-  cyan: "bg-aqua/14 text-aqua ring-aqua/30",
+  cyan: "bg-success/14 text-success ring-success/30",
   blue: "bg-electric/15 text-glow ring-glow/30",
   amber: "bg-warn/14 text-warn ring-warn/30",
   rose: "bg-danger/14 text-danger ring-danger/30",

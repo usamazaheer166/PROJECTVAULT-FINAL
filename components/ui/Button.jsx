@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 const VARIANTS = {
   primary:
-    "text-[var(--pv-btn-text)] [background:var(--pv-btn-grad)] shadow-[0_8px_26px_-8px_rgb(181_139_97/0.72)] hover:shadow-[0_10px_32px_-6px_rgb(214_166_107/0.55)] hover:brightness-105 border border-glow/25",
+    "text-[var(--pv-btn-text)] [background:var(--pv-btn-grad)] shadow-[0_8px_26px_-8px_rgb(14_116_144/0.75)] hover:shadow-[0_10px_32px_-6px_rgb(34_211_197/0.55)] hover:brightness-105 border border-glow/25",
   secondary: "surface text-frost hover:border-line-strong hover:bg-raised/70",
   ghost: "text-mist hover:text-frost hover:bg-electric/12 border border-transparent",
   danger: "text-white bg-danger/90 hover:bg-danger border border-white/10 shadow-[0_8px_24px_-10px_rgb(224_108_101/0.65)]",

@@ -8,7 +8,7 @@ test("no horizontal overflow on public and auth routes", async ({ page }) => {
   }
 });
 
-test("landing page renders Sandstone theme, switches preview roles, and toggles light theme", async ({ page }) => {
+test("landing page renders Deep Ocean theme, switches preview roles, and toggles light theme", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Manage Your Final Year Project");
@@ -18,9 +18,9 @@ test("landing page renders Sandstone theme, switches preview roles, and toggles 
   await page.getByRole("tab", { name: /admin/i }).click();
   await expect(page.getByText("Prof. Nadia Rehman")).toBeVisible();
   // Dark <-> Light theme toggle
-  await page.getByRole("button", { name: /switch to sandstone light theme/i }).first().click();
+  await page.getByRole("button", { name: /switch to deep ocean light theme/i }).first().click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.getByRole("button", { name: /switch to sandstone dark theme/i }).first().click();
+  await page.getByRole("button", { name: /switch to deep ocean dark theme/i }).first().click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 

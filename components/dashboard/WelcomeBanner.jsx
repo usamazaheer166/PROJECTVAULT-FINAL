@@ -9,7 +9,7 @@ export function WelcomeBanner({ name: sampleName, subtitle, details = [], childr
   const name = viewer?.name || sampleName; // real signed-in user wins over sample data
   return (
     <section className="surface-strong relative min-w-0 overflow-hidden rounded-3xl p-6 sm:p-7">
-      <div aria-hidden="true" className="absolute -right-10 -top-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgb(214_166_107/0.38),rgb(181_139_97/0.18)_48%,transparent_72%)] blur-2xl" />
+      <div aria-hidden="true" className="absolute -right-10 -top-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgb(34_211_197/0.34),rgb(14_116_144/0.20)_48%,transparent_72%)] blur-2xl" />
       <div aria-hidden="true" className="grid-lines absolute inset-0 opacity-50 [mask-image:linear-gradient(to_left,#000,transparent_70%)]" />
       <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
         <Avatar name={name} size="lg" />

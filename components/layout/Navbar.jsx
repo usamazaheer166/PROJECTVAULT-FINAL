@@ -42,7 +42,7 @@ export function Navbar() {
             return (
               <li key={item.href}>
                 <Link href={item.href} aria-current={active ? "page" : undefined} className={cn("relative block rounded-xl px-4 py-2 text-sm font-medium transition-colors", active ? "text-[var(--pv-btn-text)]" : "text-mist hover:text-frost")}>
-                  {active && <motion.span layoutId="public-nav-pill" className="absolute inset-0 rounded-xl [background:var(--pv-btn-grad)] shadow-[0_6px_18px_-6px_rgb(181_139_97/0.75)]" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
+                  {active && <motion.span layoutId="public-nav-pill" className="absolute inset-0 rounded-xl [background:var(--pv-btn-grad)] shadow-[0_6px_18px_-6px_rgb(14_116_144/0.75)]" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
                   <span className="relative">{item.label}</span>
                 </Link>
               </li>
