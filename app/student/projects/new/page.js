@@ -64,8 +64,8 @@ export default function NewProposal() {
         } catch (error) {
           setErrors((er) => ({ ...er, ...fieldErrors(error) }));
           const rawMsg = error?.message || "";
-          if (error?.status === 403 || rawMsg.includes("active member of the team")) {
-            toast.error("Session or permission mismatch: please sign in as this team's student leader (use a separate Incognito window when testing multiple roles) and reload.");
+          if (rawMsg.includes("active member of the team")) {
+            toast.error("You must be signed in as an active member/leader of the selected team (avoid logging into multiple roles in the same browser window).");
           } else {
             toast.error(rawMsg || "The proposal could not be saved");
           }
