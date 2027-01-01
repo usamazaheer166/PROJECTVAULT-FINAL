@@ -3,9 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, CircleCheck, Download, FileText, FolderX, History, MessageSquareReply, Pencil, RotateCcw, Send, SlidersHorizontal, Trash2, Upload, XCircle } from "lucide-react";
+import { ArrowLeft, Award, CircleCheck, Download, FileText, FolderX, History, MessageSquareReply, Pencil, RotateCcw, Send, SlidersHorizontal, Trash2, Upload, XCircle } from "lucide-react";
 import { AnalyticsCard } from "@/components/dashboard/Widgets";
 import { FeedbackList, MilestoneList } from "@/components/dashboard/views/Lists";
+import { FypReportModal } from "@/components/dashboard/FypReportModal";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Avatar } from "@/components/ui/Avatar";
@@ -37,9 +38,11 @@ export function ProjectNotFound({ backHref }) {
 /** Full project record with proposal revision editing, revision history, document/image uploads, status transitions, and draft deletion. */
 export function ProjectDetail({ projectId, backHref, reviewSlot }) {
   const router = useRouter();
-  const { getCurrentUser, getFeedback, getMilestones, getProject, getTeam, getTeamMembers, getUser, getEvaluations, getEvaluationCriteria, act } = useData();
+  const { getCurrentUser, getFeedback, getMilestones, getProject, getTeam, getTeamMembers, getUser, getEvaluations, getEvaluationCriteria, getDepartments, evaluationTotal, currentSession, act } = useData();
   const me = getCurrentUser();
   const project = getProject(projectId);
+
+  const [reportOpen, setReportOpen] = useState(false);
 
   const [editOpen, setEditOpen] = useState(false);
   const [editForm, setEditForm] = useState({ title: "", abstract: "", description: "", category: "" });
@@ -172,6 +175,9 @@ export function ProjectDetail({ projectId, backHref, reviewSlot }) {
             {project.proposalRevision != null && <span className="rounded-full border border-line px-2.5 py-0.5 text-xs text-mist">Rev {project.proposalRevision}</span>}
           </div>
           <div className="flex flex-wrap gap-2">
+            <Button size="sm" variant="secondary" onClick={() => setReportOpen(true)}>
+              <Award className="h-4 w-4" aria-hidden="true" /> Official report
+            </Button>
             <Button size="sm" variant="secondary" onClick={loadHistory}>
               <History className="h-4 w-4" aria-hidden="true" /> Revision history
             </Button>
@@ -462,6 +468,20 @@ export function ProjectDetail({ projectId, backHref, reviewSlot }) {
           </div>
         </div>
       </Modal>
+
+      <FypReportModal
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+        project={project}
+        team={team}
+        members={members}
+        supervisor={supervisor}
+        milestones={milestones}
+        evaluation={evaluations.find((e) => e.type === "final") || evaluations[0] || null}
+        evaluationTotal={evaluationTotal}
+        departmentName={getDepartments().find((d) => d.id === project.departmentId)?.department_name}
+        sessionName={currentSession?.session_name}
+      />
     </div>
   );
 }

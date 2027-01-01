@@ -13,7 +13,7 @@ export default function SupervisorEvaluations() {
       <PageHeader title="Evaluations" description="Mark projects against the department rubric." />
       <EvaluationForm projects={projects} evaluations={evaluations} />
       <AnalyticsCard title="Your evaluations">
-        <EvaluationTable evaluations={evaluations} />
+        <EvaluationTable evaluations={evaluations} allowRelease />
       </AnalyticsCard>
     </div>
   );

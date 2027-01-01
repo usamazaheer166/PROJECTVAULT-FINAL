@@ -1,9 +1,12 @@
 "use client";
 
-import { CalendarClock, CircleCheck, FolderKanban, Hourglass, ListChecks } from "lucide-react";
+import { useState } from "react";
+import { Award, CalendarClock, CircleCheck, FolderKanban, Hourglass, ListChecks } from "lucide-react";
 import { WelcomeBanner } from "@/components/dashboard/WelcomeBanner";
 import { ActivityTimeline, AnalyticsCard, PanelLink, StatCard, StatGrid } from "@/components/dashboard/Widgets";
 import { FeedbackList } from "@/components/dashboard/views/Lists";
+import { LifecycleReadiness } from "@/components/dashboard/LifecycleReadiness";
+import { FypReportModal } from "@/components/dashboard/FypReportModal";
 import { AreaChart, BarChart, RadialGauge } from "@/components/charts/Charts";
 import { Button } from "@/components/ui/Button";
 import { useData } from "@/components/workspace/WorkspaceProvider";
@@ -11,17 +14,21 @@ import { progressSeries } from "@/lib/adapters";
 import { formatDate } from "@/lib/utils";
 
 export default function StudentDashboard() {
-  const { getActivities, getCurrentUser, getFeedback, getMilestones, getProjectsForStudent, getTeamForStudent, getUser } = useData();
+  const { getActivities, getCurrentUser, getEvaluations, getFeedback, getMilestones, getProjectsForStudent, getTeamForStudent, getTeamMembers, getUser, evaluationTotal, currentSession } = useData();
+  const [reportOpen, setReportOpen] = useState(false);
   const me = getCurrentUser();
   const projects = getProjectsForStudent(me.id);
   const ids = projects.map((p) => p.id);
-  const active = projects.find((p) => ["in_progress", "approved"].includes(p.status));
+  const active = projects.find((p) => ["in_progress", "approved", "completed"].includes(p.status)) || projects[0];
   const milestones = active ? getMilestones(active.id) : [];
   const series = progressSeries(milestones);
   const completed = milestones.filter((m) => m.status === "completed").length;
   const next = milestones.find((m) => m.status !== "completed");
   const team = getTeamForStudent(me.id);
+  const members = team ? getTeamMembers(team) : [];
   const supervisor = getUser(active?.supervisorId);
+  const evals = active ? getEvaluations([active.id]) : [];
+  const releasedFinal = evals.find((e) => e.type === "final" && e.released) || evals.find((e) => e.released) || null;
 
   return (
     <div className="space-y-6">
@@ -35,8 +42,17 @@ export default function StudentDashboard() {
           { label: "Supervisor", value: supervisor?.name || "Not assigned" },
         ]}
       >
-        <Button href="/student/submissions" magnetic>Submit milestone work</Button>
+        <div className="flex flex-wrap gap-2">
+          <Button href="/student/submissions" magnetic>Submit milestone work</Button>
+          {active && (
+            <Button variant="secondary" onClick={() => setReportOpen(true)}>
+              <Award className="h-4 w-4" aria-hidden="true" /> Official Report
+            </Button>
+          )}
+        </div>
       </WelcomeBanner>
+
+      <LifecycleReadiness team={team} project={active} milestones={milestones} releasedEvaluation={releasedFinal} />
 
       <StatGrid cols={5}>
         <StatCard label="Total projects" value={projects.length} icon={FolderKanban} hint="Including earlier proposals" />
@@ -53,9 +69,15 @@ export default function StudentDashboard() {
         <AnalyticsCard title="Overall completion" description={active?.title.split(":")[0]}>
           <RadialGauge value={active?.progress || 0} label="Project completion" sublabel="weighted by milestone" />
           <div className="mt-6 rounded-xl border border-line bg-deep/50 p-4">
-            <p className="text-xs text-mist">Next milestone</p>
-            <p className="mt-1 text-sm font-semibold">{next?.title || "No upcoming milestones"}</p>
-            {next && <p className="mt-0.5 text-xs text-glow">Due {formatDate(next.dueDate)}</p>}
+            <p className="text-xs text-mist">{releasedFinal ? "Final released grade" : "Next milestone"}</p>
+            {releasedFinal ? (
+              <p className="mt-1 font-display text-lg font-bold text-aqua">{evaluationTotal(releasedFinal)}/{releasedFinal.outOf || 100}</p>
+            ) : (
+              <>
+                <p className="mt-1 text-sm font-semibold">{next?.title || "No upcoming milestones"}</p>
+                {next && <p className="mt-0.5 text-xs text-glow">Due {formatDate(next.dueDate)}</p>}
+              </>
+            )}
           </div>
         </AnalyticsCard>
       </div>
@@ -71,6 +93,20 @@ export default function StudentDashboard() {
           <FeedbackList items={getFeedback(ids).slice(0, 2)} showProject={false} />
         </AnalyticsCard>
       </div>
+
+      <FypReportModal
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+        project={active}
+        team={team}
+        members={members}
+        supervisor={supervisor}
+        milestones={milestones}
+        evaluation={releasedFinal}
+        evaluationTotal={evaluationTotal}
+        departmentName={me.department}
+        sessionName={currentSession?.session_name}
+      />
     </div>
   );
 }
