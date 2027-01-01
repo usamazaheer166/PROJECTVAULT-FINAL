@@ -63,7 +63,12 @@ export default function NewProposal() {
           id = data.id; setDraft({ id, uploaded: false });
         } catch (error) {
           setErrors((er) => ({ ...er, ...fieldErrors(error) }));
-          toast.error(error.message || "The proposal could not be saved");
+          const rawMsg = error?.message || "";
+          if (error?.status === 403 || rawMsg.includes("active member of the team")) {
+            toast.error("Session or permission mismatch: please sign in as this team's student leader (use a separate Incognito window when testing multiple roles) and reload.");
+          } else {
+            toast.error(rawMsg || "The proposal could not be saved");
+          }
           return;
         }
       }

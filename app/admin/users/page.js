@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { SlidersHorizontal, UserPlus, Users } from "lucide-react";
+import { Ban, SlidersHorizontal, UserCheck, UserPlus, Users } from "lucide-react";
 import { toast } from "sonner";
 import { AnalyticsCard, DataTable, PageHeader } from "@/components/dashboard/Widgets";
 import { FilterDropdown, SearchBar } from "@/components/ui/Controls";
@@ -142,16 +142,29 @@ export default function AdminUsers() {
             { key: "role", header: "Role", render: (u) => <StatusBadge tone={ROLE_TONE[u.role]} label={u.role === "admin" ? "Admin" : u.role === "student" ? "Student" : "Supervisor"} /> },
             { key: "info", header: "Details", hideOnMobile: true, render: (u) => <span className="text-mist">{(u.role === "student" ? u.regNo : u.designation) || "—"}{u.department ? ` · ${u.department}` : ""}{u.role === "supervisor" && u.capacity != null ? ` · capacity ${u.capacity}` : ""}</span> },
             { key: "joined", header: "Joined", hideOnMobile: true, render: (u) => <span className="whitespace-nowrap text-mist">{formatDate(u.joinedAt)}</span> },
-            { key: "status", header: "Account", render: (u) => <StatusBadge status={u.status} /> },
-            { key: "actions", header: "", className: "text-right", render: (u) => u.id !== me.id && (
-              <div className="flex justify-end gap-1">
+            { key: "status", header: "Account Status", render: (u) => <StatusBadge status={u.status} /> },
+            { key: "actions", header: "Actions", className: "text-right", render: (u) => u.id !== me.id && (
+              <div className="flex justify-end gap-1.5">
                 {u.role === "supervisor" && (
-                  <button type="button" onClick={() => openEditSup(u)} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-aqua hover:bg-electric/10 cursor-pointer">
+                  <button type="button" onClick={() => openEditSup(u)} className="inline-flex items-center gap-1 rounded-lg border border-line bg-deep/70 px-2.5 py-1.5 text-xs font-semibold text-aqua transition-colors hover:border-glow/50 hover:bg-electric/15 cursor-pointer">
                     <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />Capacity
                   </button>
                 )}
                 {(ACTIONS[u.status] || []).map((a) => (
-                  <button key={a.to} type="button" onClick={() => setToggle({ user: u, ...a })} className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold hover:bg-electric/10 cursor-pointer ${a.tone === "danger" ? "text-danger" : "text-glow"}`}>{a.label}</button>
+                  <button
+                    key={a.to}
+                    type="button"
+                    onClick={() => setToggle({ user: u, ...a })}
+                    title={a.tone === "danger" ? `Click to suspend ${u.name}` : `Click to reactivate ${u.name}`}
+                    className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      a.tone === "danger"
+                        ? "border-danger/35 bg-danger/10 text-danger hover:bg-danger/20"
+                        : "border-glow/35 bg-electric/15 text-glow hover:bg-electric/25"
+                    }`}
+                  >
+                    {a.tone === "danger" ? <Ban className="h-3.5 w-3.5" aria-hidden="true" /> : <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />}
+                    {a.label}
+                  </button>
                 ))}
               </div>
             ) },
