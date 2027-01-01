@@ -1,6 +1,6 @@
 "use client";
 
-import { Award, CheckCircle2, Printer } from "lucide-react";
+import { Award, CheckCircle2, Download, Printer } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -20,7 +20,7 @@ export function FypReportModal({ open, onClose, project, team, members = [], sup
   const letterGrade = totalScore != null ? gradeFor(totalScore, maxScore) : null;
   const completedMs = milestones.filter((m) => m.status === "completed").length;
 
-  const printReport = () => {
+  const buildReportHtml = () => {
     const esc = (s) => String(s ?? "—").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const msRows = milestones.length
       ? milestones
@@ -38,8 +38,9 @@ export function FypReportModal({ open, onClose, project, team, members = [], sup
           ).join("")
         : "";
 
-    const htmlDoc = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(project.title)} — Official FYP Report</title><style>
-      body{font-family:Segoe UI,Arial,sans-serif;color:#102A32;margin:28px;line-height:1.5;background:#fff}
+    return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(project.title)} — Official FYP Report</title><style>
+      @page{size:A4;margin:16mm}
+      body{font-family:Segoe UI,Arial,sans-serif;color:#102A32;margin:0;padding:12px;line-height:1.5;background:#fff}
       .hdr{border-bottom:3px solid #0E7490;padding-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end}
       .brand{font-size:20px;font-weight:800;color:#082F3A}.sub{font-size:12px;color:#58747C}
       .pill{background:#E8F5F5;color:#0E7490;border:1px solid #0E7490;border-radius:999px;padding:4px 12px;font-size:11px;font-weight:700;text-transform:uppercase}
@@ -51,10 +52,7 @@ export function FypReportModal({ open, onClose, project, team, members = [], sup
       .grade-box{display:flex;justify-content:space-between;align-items:center;background:#082F3A;color:#F0FAFA;border-radius:10px;padding:14px 18px;margin-top:12px}
       .grade-big{font-size:28px;font-weight:800;color:#22D3C5}
       .foot{margin-top:26px;border-top:1px solid #D6E8E9;padding-top:10px;font-size:11px;color:#58747C;display:flex;justify-content:space-between}
-      .print-bar{margin-bottom:16px;text-align:right}@media print{.print-bar{display:none}}
-      .pbtn{background:#0E7490;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer}
     </style></head><body>
-      <div class="print-bar"><button class="pbtn" onclick="window.print()">Print / Save as PDF</button></div>
       <div class="hdr">
         <div><div class="brand">ProjectVault — Official FYP Transcript &amp; Progress Report</div><div class="sub">${esc(departmentName || "University FYP Office")} · ${esc(sessionName || "Academic Session")}</div></div>
         <span class="pill">${esc(project.code || "FYP RECORD")}</span>
@@ -82,17 +80,46 @@ export function FypReportModal({ open, onClose, project, team, members = [], sup
       }
       <div class="foot"><span>Generated live from ProjectVault (Supabase PostgreSQL verified)</span><span>Date: ${esc(formatDate(new Date().toISOString()))}</span></div>
     </body></html>`;
+  };
 
+  const printReport = () => {
+    const htmlDoc = buildReportHtml();
     const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
     const url = URL.createObjectURL(blob);
-    const opened = window.open(url, "_blank", "noopener");
-    if (!opened) {
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${(project.code || "projectvault-report").toLowerCase()}.html`;
-      a.click();
-    }
-    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    // Print through a hidden same-origin iframe so Chrome's popup blocker NEVER blocks it.
+    const iframe = document.createElement("iframe");
+    iframe.style.position = "fixed";
+    iframe.style.right = "0";
+    iframe.style.bottom = "0";
+    iframe.style.width = "0";
+    iframe.style.height = "0";
+    iframe.style.border = "0";
+    iframe.src = url;
+    iframe.onload = () => {
+      try {
+        iframe.contentWindow?.focus();
+        iframe.contentWindow?.print();
+      } finally {
+        window.setTimeout(() => {
+          iframe.remove();
+          URL.revokeObjectURL(url);
+        }, 60_000);
+      }
+    };
+    document.body.appendChild(iframe);
+  };
+
+  const downloadReport = () => {
+    const htmlDoc = buildReportHtml();
+    const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${(project.code || "projectvault-official-report").toLowerCase()}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
   };
 
   return (
@@ -152,6 +179,9 @@ export function FypReportModal({ open, onClose, project, team, members = [], sup
 
         <div className="flex flex-wrap justify-end gap-2 pt-2">
           <Button variant="ghost" onClick={onClose}>Close</Button>
+          <Button variant="secondary" onClick={downloadReport}>
+            <Download className="h-4 w-4" aria-hidden="true" /> Download Report
+          </Button>
           <Button onClick={printReport}>
             <Printer className="h-4 w-4" aria-hidden="true" /> Print / Save as PDF
           </Button>
