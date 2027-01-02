@@ -15,6 +15,7 @@
 /qa/results/
 /supabase/tests/runner/node_modules/
 /supabase/tests/runner/last-run.json
+/supabase/.last-run.json
 
 # next.js
 /.next/

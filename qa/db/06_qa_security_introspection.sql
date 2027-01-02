@@ -57,6 +57,16 @@ select tests.rows(format($$select 1 from storage.objects where name like %L$$, t
 select tests.throws(format($$insert into public.project_tasks (project_id, title, created_by) values (%L, 'Unauthorized task', auth.uid())$$, tests.id('projectB')), '42501', 'QA-DB-23 student cannot create task in another team''s workspace');
 select tests.throws(format($$select public.notify_workspace_users(%L, array[%L::uuid], 'Spam', 'Hi', 'task_update')$$, tests.id('projectB'), tests.id('s2')), '42501', 'QA-DB-24 student cannot send workspace notifications to another team');
 
+-- ---- AI chatbot per-user conversation isolation ----
+select tests.as_user(tests.id('s2'));
+insert into public.ai_conversations (id, user_id, title, role_context)
+  values ('99999999-0000-4000-8000-000000000042', tests.id('s2'), 'Private S2 Chat', 'user');
+insert into public.ai_messages (conversation_id, user_id, role, content)
+  values ('99999999-0000-4000-8000-000000000042', tests.id('s2'), 'user', 'My secret FYP question');
+select tests.as_user(tests.id('s1'));
+select tests.rows($$select 1 from public.ai_conversations where id='99999999-0000-4000-8000-000000000042'$$, 0, 'QA-DB-25 student cannot read another user''s AI conversation');
+select tests.throws($$insert into public.ai_messages (conversation_id, user_id, role, content) values ('99999999-0000-4000-8000-000000000042', auth.uid(), 'user', 'Injected')$$, '42501', 'QA-DB-26 student cannot post into another user''s AI conversation');
+
 -- ---- anon ----
 select tests.as_anon();
 select tests.throws($$select 1 from public.profiles$$, '42501', 'QA-DB-20 anon cannot read profiles');

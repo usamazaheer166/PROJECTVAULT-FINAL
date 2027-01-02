@@ -6,6 +6,7 @@ import { ViewerProvider } from "@/components/auth/ViewerContext";
 import { DashboardNavbar } from "@/components/dashboard/DashboardNavbar";
 import { WorkspaceGate, WorkspaceProvider } from "@/components/workspace/WorkspaceProvider";
 import { LoadingSkeleton } from "@/components/ui/States";
+import { AiChatbot } from "@/components/ai/AiChatbot";
 
 /**
  * Shell for every role dashboard: sticky sidebar on desktop, drawer on mobile,
@@ -35,6 +36,7 @@ export function DashboardLayout({ role, user, children }) {
           </main>
         </div>
       </div>
+      <AiChatbot role={role} user={user} />
     </div>
     </WorkspaceProvider>
     </ViewerProvider>
