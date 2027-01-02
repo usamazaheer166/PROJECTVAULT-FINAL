@@ -12,7 +12,7 @@ describe("navigation config points at real pages", () => {
   it("every role has an index page that redirects (page.js exists)", () => {
     for (const r of ["/student", "/supervisor", "/admin"]) expect(routes.has(r)).toBe(true);
   });
-  it("discovers 37 page routes (34 Phase 3 + /admin/contact, /admin/departments, /admin/sessions)", () => {
-    expect(routes.size).toBe(37);
+  it("discovers 41 page routes (37 + student/supervisor/admin collaboration workspace routes)", () => {
+    expect(routes.size).toBe(41);
   });
 });
