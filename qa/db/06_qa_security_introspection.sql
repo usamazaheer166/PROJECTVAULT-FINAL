@@ -24,8 +24,10 @@ do $$ declare n int; r record; begin
    where s.nspname='public' and has_function_privilege('authenticated', p.oid, 'execute')
      and p.proname not in ('admin_set_user_role','admin_set_account_status','admin_update_profile_details','assign_supervisor','transfer_team_leadership','find_student_by_registration',
        -- added by final-DB migrations 030 and 034 (documented in docs/database/DATABASE_FUNCTION_CONTRACT.md)
-       'admin_update_supervisor_details','create_team','find_student_by_email','review_proposal','review_submission');
-  perform tests.ok(n=0, 'QA-DB-05 authenticated can execute only the 11 documented public RPCs (extra: '||n||')');
+       'admin_update_supervisor_details','create_team','find_student_by_email','review_proposal','review_submission',
+       -- added by migration 041 (collaboration workspace notifications)
+       'notify_workspace_users');
+  perform tests.ok(n=0, 'QA-DB-05 authenticated can execute only the 12 documented public RPCs (extra: '||n||')');
 
   select count(*) into n from pg_proc p join pg_namespace s on s.oid=p.pronamespace
    where s.nspname='public' and p.proname in ('mark_overdue_milestones','notify_upcoming_milestone_deadlines')
@@ -52,6 +54,8 @@ select tests.affects(format($$update public.projects set project_title='hijacked
 select tests.affects(format($$delete from public.projects where id=%L$$, tests.id('projectB')), 0, 'QA-DB-17 student cannot delete another team''s project');
 select tests.rows(format($$select 1 from public.documents where project_id=%L$$, tests.id('projectB')), 0, 'QA-DB-18 student cannot list another team''s documents');
 select tests.rows(format($$select 1 from storage.objects where name like %L$$, tests.id('projectB')||'/%'), 0, 'QA-DB-19 student cannot list another team''s storage objects');
+select tests.throws(format($$insert into public.project_tasks (project_id, title, created_by) values (%L, 'Unauthorized task', auth.uid())$$, tests.id('projectB')), '42501', 'QA-DB-23 student cannot create task in another team''s workspace');
+select tests.throws(format($$select public.notify_workspace_users(%L, array[%L::uuid], 'Spam', 'Hi', 'task_update')$$, tests.id('projectB'), tests.id('s2')), '42501', 'QA-DB-24 student cannot send workspace notifications to another team');
 
 -- ---- anon ----
 select tests.as_anon();

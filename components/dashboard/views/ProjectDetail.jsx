@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Award, CircleCheck, Download, FileText, FolderX, History, MessageSquareReply, Pencil, RotateCcw, Send, SlidersHorizontal, Trash2, Upload, XCircle } from "lucide-react";
+import { ArrowLeft, Award, CircleCheck, Download, FileText, FolderX, History, Layers, MessageSquareReply, Pencil, RotateCcw, Send, SlidersHorizontal, Trash2, Upload, XCircle } from "lucide-react";
 import { AnalyticsCard } from "@/components/dashboard/Widgets";
 import { FeedbackList, MilestoneList } from "@/components/dashboard/views/Lists";
 import { FypReportModal } from "@/components/dashboard/FypReportModal";
@@ -175,6 +175,9 @@ export function ProjectDetail({ projectId, backHref, reviewSlot }) {
             {project.proposalRevision != null && <span className="rounded-full border border-line px-2.5 py-0.5 text-xs text-mist">Rev {project.proposalRevision}</span>}
           </div>
           <div className="flex flex-wrap gap-2">
+            <Button size="sm" href={`${backHref}/${project.id}/workspace`}>
+              <Layers className="h-4 w-4" aria-hidden="true" /> Open workspace
+            </Button>
             <Button size="sm" variant="secondary" onClick={() => setReportOpen(true)}>
               <Award className="h-4 w-4" aria-hidden="true" /> Official report
             </Button>
