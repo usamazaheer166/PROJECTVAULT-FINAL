@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/States";
 
 export default function StudentWorkspacePage() {
-  const { getCurrentUser, getStudentProjects } = useData();
+  const { getCurrentUser, getProjectsForStudent } = useData();
   const me = getCurrentUser();
-  const projects = getStudentProjects(me?.id);
+  const projects = me ? getProjectsForStudent(me.id) : [];
   const [selectedId, setSelectedId] = useState(null);
 
   if (!projects.length) {
